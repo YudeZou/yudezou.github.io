@@ -763,7 +763,13 @@ main {
   filter: drop-shadow(0 17px 14px #10306c3d);
 }
 #figure[data-key="mini"] img {
-  transform: translateY(-4.5%) scale(1.33);
+  transform: translateY(-1.5%) scale(0.665);
+}
+#figure[data-key="mini"] {
+  background: radial-gradient(ellipse 13% 2.3% at 50% 78%, #05164442, transparent);
+}
+#figure[data-key="mini"] + .floor {
+  visibility: hidden;
 }
 #figure[data-key="mega"] img {
   transform: scale(1.025);
