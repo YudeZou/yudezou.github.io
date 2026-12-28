@@ -1,0 +1,131 @@
+[
+  {
+    "href": "https://securitycfs.github.io/ABI-demo/",
+    "title": "ABI: Actor-Free Behavior-Induced Representations for Zero-Shot Test-Time Guidance",
+    "author": "Yifei Yao*, Yude Zou*, Guanbo Jiao*, Jianming Ma, Xing Gao, Chunhua Shen",
+    "img": "abi.webp",
+    "badges": [
+      "arXiv 2026"
+    ],
+    "name": "ABI",
+    "pdf": "https://arxiv.org/pdf/2611.30636",
+    "code": "",
+    "bib": "@article{yao2026abi,\n  title = {{ABI: Actor-Free Behavior-Induced Representations for Zero-Shot Test-Time Guidance}},\n  author = {Yao, Yifei and Zou, Yude and Jiao, Guanbo and Ma, Jianming and Gao, Xing and Shen, Chunhua},\n  journal = {arXiv preprint arXiv:2611.30636},\n  year = {2026},\n  url = {https://arxiv.org/abs/2611.30636}\n}",
+    "abstract": "https://www.alphaxiv.org/abs/2611.30636",
+    "width": 2400,
+    "height": 1036
+  },
+  {
+    "href": "https://www.alphaxiv.org/abs/2611.11509",
+    "title": "Review the Episodes, Refine the Lessons: Simple Memory Evolution for Embodied Agents",
+    "author": "Yifei Yao*, Yude Zou*, Xing Gao†, Guanbo Jiao, Yukai Wang, Jianming Ma, Weinan Zhang, Chunhua Shen",
+    "img": "simplevo.webp",
+    "badges": [
+      "arXiv 2026"
+    ],
+    "name": "Simple Memory Evolution",
+    "pdf": "https://arxiv.org/pdf/2611.11509",
+    "code": "",
+    "bib": "@article{yao2026simplememoryevolution,\n  title = {{Review the Episodes, Refine the Lessons: Simple Memory Evolution for Embodied Agents}},\n  author = {Yao, Yifei and Zou, Yude and Gao, Xing and Jiao, Guanbo and Wang, Yukai and Ma, Jianming and Zhang, Weinan and Shen, Chunhua},\n  journal = {arXiv preprint arXiv:2611.11509},\n  year = {2026},\n  url = {https://arxiv.org/abs/2611.11509}\n}",
+    "abstract": "https://www.alphaxiv.org/abs/2611.11509",
+    "width": 1921,
+    "height": 738
+  },
+  {
+    "href": "https://github.com/YudeZou/PICA-WAM-release",
+    "title": "PICA-WAM: Visual Perturbation Invariance via Cross-Appearance Self-Alignment in World Action Models",
+    "author": "Yude Zou*, Yifei Yao*, Guanbo Jiao*, Jianming Ma, Guanjie Zheng, Xing Gao†",
+    "img": "pica-wam.webp",
+    "badges": [
+      "ICLR 2027"
+    ],
+    "name": "PICA-WAM",
+    "pdf": "https://arxiv.org/pdf/2610.26813",
+    "code": "https://github.com/YudeZou/PICA-WAM-release",
+    "bib": "@inproceedings{zou2027picawam,\n  title = {{PICA-WAM: Visual Perturbation Invariance via Cross-Appearance Self-Alignment in World Action Models}},\n  author = {Zou, Yude and Yao, Yifei and Jiao, Guanbo and Ma, Jianming and Zheng, Guanjie and Gao, Xing},\n  booktitle = {International Conference on Learning Representations},\n  year = {2027},\n  url = {https://arxiv.org/abs/2610.26813}\n}",
+    "abstract": "https://www.alphaxiv.org/abs/2610.26813",
+    "width": 1982,
+    "height": 907
+  },
+  {
+    "href": "https://infcoil.github.io/",
+    "title": "InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction",
+    "author": "Yude Zou*, Yifei Yao*, Yiwei Hao*, Hanqing Wang, Xing Gao†",
+    "img": "infcoil.webp",
+    "badges": [
+      "NeurIPS 2026"
+    ],
+    "name": "InfCoiL",
+    "pdf": "https://arxiv.org/pdf/2611.11517",
+    "code": "",
+    "bib": "@inproceedings{zou2026infcoil,\n  title = {{InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction}},\n  author = {Zou, Yude and Yao, Yifei and Hao, Yiwei and Wang, Hanqing and Gao, Xing},\n  booktitle = {Advances in Neural Information Processing Systems},\n  year = {2026},\n  url = {https://arxiv.org/abs/2611.11517}\n}",
+    "abstract": "https://www.alphaxiv.org/abs/2611.11517",
+    "width": 1968,
+    "height": 1007
+  },
+  {
+    "href": "https://yudezou.github.io/InfBaGel-page/",
+    "title": "InfBaGel: Human-Object-Scene Interaction Generation with Dynamic Perception and Iterative Refinement",
+    "author": "Yude Zou, Junji Gong, Xing Gao†, Zixuan Li, Tianxing Chen, Guanjie Zheng",
+    "img": "infbagel.png",
+    "badges": [
+      "ICLR 2026"
+    ],
+    "name": "InfBaGel",
+    "pdf": "https://arxiv.org/pdf/2604.04843",
+    "code": "https://github.com/YudeZou/InfBaGel-release",
+    "bib": "@inproceedings{zou2026infbagel,\n  title = {{InfBaGel: Human-Object-Scene Interaction Generation with Dynamic Perception and Iterative Refinement}},\n  author = {Zou, Yude and Gong, Junji and Gao, Xing and Li, Zixuan and Chen, Tianxing and Zheng, Guanjie},\n  booktitle = {The Fourteenth International Conference on Learning Representations},\n  year = {2026},\n  url = {https://arxiv.org/abs/2604.04843}\n}",
+    "abstract": "https://www.alphaxiv.org/abs/2604.04843",
+    "width": 2600,
+    "height": 1182
+  },
+  {
+    "href": "https://agent2world.github.io/",
+    "title": "Agent2World: Learning to Generate Symbolic World Models via Adaptive Multi-Agent Feedback",
+    "author": "Mengkang Hu*, Bowei Xia*, Yuran Wu, Ailing Yu, Yude Zou, Qiguang Chen, Shijian Wang, Jiarui Jin, Kexin Li, Wenxiang Jiao, Yuan Lu, Ping Luo†",
+    "img": "agent2world.png",
+    "badges": [
+      "NeurIPS 2026"
+    ],
+    "name": "Agent2World",
+    "pdf": "https://arxiv.org/pdf/2512.22336",
+    "code": "https://github.com/DeepExperience/agent2world",
+    "bib": "@inproceedings{hu2026agent2world,\n  title = {{Agent2World: Learning to Generate Symbolic World Models via Adaptive Multi-Agent Feedback}},\n  author = {Hu, Mengkang and Xia, Bowei and Wu, Yuran and Yu, Ailing and Zou, Yude and Chen, Qiguang and Wang, Shijian and Jin, Jiarui and Li, Kexin and Jiao, Wenxiang and Lu, Yuan and Luo, Ping},\n  booktitle = {Advances in Neural Information Processing Systems},\n  year = {2026},\n  url = {https://arxiv.org/abs/2512.22336}\n}",
+    "abstract": "https://www.alphaxiv.org/abs/2512.22336",
+    "width": 2600,
+    "height": 1286
+  },
+  {
+    "href": "https://text-to-world.github.io/",
+    "title": "Text2World: Benchmarking Large Language Models for Symbolic World Model Generation",
+    "author": "Mengkang Hu*, Tianxing Chen*, Yude Zou*, Yuheng Lei, Qiguang Chen, Ming Li, Yao Mu, Hongyuan Zhang, Wenqi Shao, and Ping Luo†",
+    "img": "main.svg",
+    "badges": [
+      "ACL 2025 Findings"
+    ],
+    "name": "Text2World",
+    "pdf": "https://arxiv.org/pdf/2502.13092",
+    "code": "https://github.com/Aaron617/text2world",
+    "bib": "@inproceedings{hu2025text2world,\n  title = {{Text2World: Benchmarking Large Language Models for Symbolic World Model Generation}},\n  author = {Hu, Mengkang and Chen, Tianxing and Zou, Yude and Lei, Yuheng and Chen, Qiguang and Li, Ming and Mu, Yao and Zhang, Hongyuan and Shao, Wenqi and Luo, Ping},\n  booktitle = {Findings of the Association for Computational Linguistics: ACL 2025},\n  year = {2025},\n  pages = {26043--26066},\n  doi = {10.18653/v1/2025.findings-acl.1337},\n  url = {https://arxiv.org/abs/2502.13092}\n}",
+    "abstract": "https://www.alphaxiv.org/abs/2502.13092",
+    "width": 2600,
+    "height": 1288
+  },
+  {
+    "href": "https://robotwin-benchmark.github.io/",
+    "title": "RoboTwin: Dual-Arm Robot Benchmark with Generative Digital Twins",
+    "author": "Yao Mu*, Tianxing Chen*, Shijia Peng*, Zanxin Chen*, Zeyu Gao, Yude Zou, Lunkai Lin, Zhiqiang Xie and Ping Luo†",
+    "img": "2024-cvpr-robotwin.jpg",
+    "badges": [
+      "CVPR 2025 Highlight",
+      "ECCV WS 2024 Best Paper"
+    ],
+    "name": "RoboTwin",
+    "pdf": "https://arxiv.org/pdf/2504.13059",
+    "code": "https://github.com/RoboTwin-Platform/RoboTwin/tree/RoboTwin-1.0",
+    "bib": "@inproceedings{mu2025robotwin,\n  title = {{RoboTwin: Dual-Arm Robot Benchmark with Generative Digital Twins}},\n  author = {Mu, Yao and Chen, Tianxing and Chen, Zanxin and Peng, Shijia and Lan, Zhiqian and Gao, Zeyu and Liang, Zhixuan and Yu, Qiaojun and Zou, Yude and Xu, Mingkun and Lin, Lunkai and Xie, Zhiqiang and Ding, Mingyu and Luo, Ping},\n  booktitle = {Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR)},\n  year = {2025},\n  pages = {27649--27660},\n  url = {https://arxiv.org/abs/2504.13059}\n}",
+    "abstract": "https://www.alphaxiv.org/abs/2504.13059",
+    "width": 1465,
+    "height": 981
+  }
+]

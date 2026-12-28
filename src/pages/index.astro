@@ -1,237 +1,194 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import HorizontalCard from "../components/HorizontalCard.astro";
-import { getCollection } from "astro:content";
-import createSlug from "../lib/createSlug"
-import TimeLineElement from "../components/cv/TimeLine.astro";
-
-const TRACKING_ID = import.meta.env.PUBLIC_TRACKING_ID;
-const gaSrc = `https://www.googletagmanager.com/gtag/js?id=${TRACKING_ID}`;
-
-const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const last_posts = posts.slice(0, 3);
+import BaseHead from "../components/BaseHead.astro";
+import Analytics from "../components/Analytics.astro";
+import assets from "../data/royale/assets.json";
+import publications from "../data/royale/publications.json";
+import "../styles/royale.css";
 ---
-
-<BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5" id="profile">
-    <div class="text-xl py-1">Hi 👋</div>
-    <div class="text-5xl font-bold">I'm Yude Zou (邹誉德)</div>
-    <div class="text-3xl py-3 font-bold">a second-year Ph.D. Candidate</div>
-    <div class="text-2xl py-3 font-bold">@<a href="https://en.sjtu.edu.cn/" class="text-blue-500">Shanghai Jiao Tong University</a> </div>
-    <div class="py-2">
-      <text class="text-lg">
-        I am a second-year Ph.D. candidate of <a href="https://en.sjtu.edu.cn/" class="text-blue-500">Shanghai Jiao Tong University</a>
-        and <a href="https://www.shlab.org.cn/" class="text-blue-500">Shanghai AI Laboratory</a> with a joint-training Ph.D. program
-        under the supervision of <a href="https://jhc.sjtu.edu.cn/~gjzheng/index.html" class="text-blue-500">Guanjie Zheng</a>. 
-        <!-- <a href="https://jimmysuen.github.io/" class="text-blue-500">Xiao Sun</a>
-        and -->
-
-        <br><br>Now I am a member of the Physical Intelligence Team at <a href="https://www.shlab.org.cn/" class="text-blue-500">Shanghai AI Laboratory</a>.
-        Before that, I received my bachelor's degree at Shenzhen University under the guidance of 
-        <a href="https://csse.szu.edu.cn/staff/ruizhenhu/" class="text-blue-500">Ruizhen Hu</a>.
-        I spent wonderful time at Westlake University, supervised by
-        <a href="https://www.westlake.edu.cn/faculty/xiangru-huang.html" class="text-blue-500">Xiangru Huang</a>,
-        and at <a href="https://mvig-rhos.com/" class="text-blue-500">RHOS Lab</a>, Shanghai Jiao Tong University, supervised by
-        <a href="https://dirtyharrylyl.github.io/" class="text-blue-500">Yong-Lu Li</a> as a visiting student.
-
-        <br><br>My research interests mainly lie in <b>Human-Centric Motion</b>, involving modeling 
-        (1) human motion and interaction in kinematics, 
-        (2) humanoid locomotion and manipulation based on physics simulation, and
-        (3) robot learning from human motion in real-world scenarios.
-
-      </text>
-    </div>
-    <div class="mt-8">
-      <a class="btn" href="mailto:xdzouyd@163.com" target="_blank"> Let's connect!</a>
-      <a href="https://scholar.google.com/citations?user=9x4sJm8AAAAJ&hl=en&oi=ao" target="_blank" class="btn btn-outline ml-5">
-        Google Scholar
-      </a>
-    </div>
-  </div>
-
-  <div id="news">
-    <div class="text-3xl w-full font-bold mb-2">News 📰</div>
-  </div>
-
-  <div class="overflow-y-auto h-48 mb-10 bg-white rounded-lg p-4">
-    <ul class="list-disc list-inside space-y-2">
-      <li><span class="font-bold">[2026.09]</span> InfCoiL, the second work in our <b>Inf series</b>, has been accepted to <b>NeurIPS 2026</b>!</li>
-      <li><span class="font-bold">[2026.01]</span> InfBaGel is accepted to <b>ICLR 2026</b>, this is my first paper as the sole first author. Thanks to co-authors and mentors!</li>
-      <li><span class="font-bold">[2024.09]</span> I was admitted to SJTU with the <b>Top 5/137</b> interview score in the same major, see you in Shanghai!</li>
-      <li><span class="font-bold">[2024.09]</span> RoboTwin received the <span class="text-red-500"><b>Best Paper Award</b></span> 🏆 at the ECCV Workshop!</li>
-      <li><span class="font-bold">[2023.12]</span> I received <b>Chinese National Scholarship</b>! (Top 0.067% in SZU, the highest national honor for undergraduate students)</li>
-      <li><span class="font-bold">[2023.08]</span> Our game 🎮 won the <b>National First Prize</b> 🏅 and <b>Highlight Work</b> ✨ in Chinese Collegiate Computing Competition!</li>
-    </ul>
-  </div>
-  
-  <div id="publications">
-    <div class="text-3xl w-full font-bold mb-2">Publications 📄</div>
-  </div>
-
-  <HorizontalCard
-    title="ABI: Actor-Free Behavior-Induced Representations for Zero-Shot Test-Time Guidance"
-    img="/abi.webp"
-    desc="Yifei Yao*, <b><u>Yude Zou*</u></b>, Guanbo Jiao*, Jianming Ma, Xing Gao, Chunhua Shen"
-    url="https://securitycfs.github.io/ABI-demo/"
-    badges={["arXiv 2026"]}
-  />
-
-  <HorizontalCard
-    title="Review the Episodes, Refine the Lessons: Simple Memory Evolution for Embodied Agents"
-    img="/simplevo.webp"
-    desc="Yifei Yao*, <b><u>Yude Zou*</u></b>, Xing Gao†, Guanbo Jiao, Yukai Wang, Jianming Ma, Weinan Zhang, Chunhua Shen"
-    url="https://arxiv.org/abs/2611.11509"
-    badges={["arXiv 2026"]}
-  />
-
-  <HorizontalCard
-    title="Profiling a Frontier Agent with EBench: From Direct Control to Harness with Policy"
-    img="/ebench.webp"
-    desc="Yifei Yao*, <b><u>Yude Zou*</u></b>, Guanbo Jiao*, Xing Gao†, Ning Gao, Yukai Wang, Jiantong Chen, Zihou Zhu, Xinyu Li, Ningyu Yan, Shuai Wang, Jianming Ma, Haoyu Guo, Weinan Zhang, Chunhua Shen"
-    url="https://internrobotics.github.io/EBench-Astra-Tech-Report/"
-    badges={["arXiv 2026"]}
-  />
-
-  <HorizontalCard
-    title="PICA-WAM: Visual Perturbation Invariance via Cross-Appearance Self-Alignment in World Action Models"
-    img="/pica-wam.webp"
-    desc="<b><u>Yude Zou*</u></b>, Yifei Yao*, Guanbo Jiao*, Jianming Ma, Guanjie Zheng, Xing Gao†"
-    url="https://github.com/YudeZou/PICA-WAM-release"
-    badges={["arXiv 2026"]}
-  />
-
-  <HorizontalCard
-    title="InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction"
-    img="/infcoil.webp"
-    desc="<b><u>Yude Zou*</u></b>, Yifei Yao*, Yiwei Hao*, Hanqing Wang, Xing Gao†"
-    url="https://infcoil.github.io/"
-    badges={["NeurIPS 2026"]}
-  />
-
-  <HorizontalCard
-    title="	InfBaGel: Human-Object-Scene Interaction Generation with Dynamic Perception and Iterative Refinement"
-    img="/infbagel.png"
-    desc="<b><u>Yude Zou</u></b>, Junji Gong, Xing Gao†, Zixuan Li, Tianxing Chen, Guanjie Zheng"
-    url="https://yudezou.github.io/InfBaGel-page/"
-    badges={["ICLR 2026"]}
-  />
-
-  <HorizontalCard
-    title="	Agent2World: Learning to Generate Symbolic World Models via Adaptive Multi-Agent Feedback"
-    img="/agent2world.png"
-    desc="Mengkang Hu*, Bowei Xia*, Yuran Wu, Ailing Yu, <b><u>Yude Zou</u></b>, Qiguang Chen, Shijian Wang, Jiarui Jin, Kexin Li, Wenxiang Jiao, Yuan Lu, Ping Luo†"
-    url="https://agent2world.github.io/"
-    badges={["NeurIPS 2026"]}
-  />
-
-  <HorizontalCard
-    title="	Text2World: Benchmarking Large Language Models for Symbolic World Model Generation"
-    img="/main.svg"
-    desc="Mengkang Hu*, Tianxing Chen*, <b><u>Yude Zou*</u></b>, Yuheng Lei, Qiguang Chen, Ming Li, Yao Mu, Hongyuan Zhang, Wenqi Shao, and Ping Luo†"
-    url="https://text-to-world.github.io/"
-    badges={["ACL 2025 Findings"]}
-  />
-
-  <HorizontalCard
-    title="	RoboTwin: Dual-Arm Robot Benchmark with Generative Digital Twins"
-    img="/2024-cvpr-robotwin.jpg"
-    desc="Yao Mu*, Tianxing Chen*, Shijia Peng*, Zanxin Chen*, Zeyu Gao, <b><u>Yude Zou</u></b>, Lunkai Lin, Zhiqiang Xie and Ping Luo†"
-    url="https://robotwin-benchmark.github.io/"
-    badges={["CVPR 2025 Highlight", "ECCV WS 2024 Best Paper"]}
-  />
-
-  <div id="projects">
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Projects 🛠️</div>
-  </div>
-
-  <HorizontalCard
-  title="Kaiwu AI: Multi-agent Reinforcement Learning Game AI"
-  img="/kaiwu.png"
-  desc="Honered with <b>4/172</b> in the semi-final and <b>5/8</b> in the final \
-  at Tencent Kaiwu AI National Open Competition"
-  url="https://mp.weixin.qq.com/s/W5pMIOqsG8DTEdR6mYTlRQ"
-  target="Dec. 2023, Project Leader & 4-people Team"
-  />
-  <div class="divider my-0"></div>
-
-  <HorizontalCard
-  title="Materia Medica Drugstore: 2.5D Role-playing Game"
-  img="/bcyp.png"
-  desc="Honored with the <b>Highlight Work</b> and <b>National First Prize</b> \
-  in Chinese Collegiate Computing Competition (4C) and the \
-  <b>National Third Prize</b> in National College Digital Art&Design Awards (NCDA)"
-  url="https://mp.weixin.qq.com/s/t8Z0j3rk0tmrz0ERPjmtUw"
-  target="Aug. 2023, Major Designer & Programmer & 5-people Team"
-  />
-  <!-- <div class="divider my-0"></div> -->
-
-  <div id="education">
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Education 🎓</div>
-  </div>
-  <div class="time-line-container grid gap-4 mb-10">
-    <!-- <TimeLineElement
-      title="Huizhou High School"
-      subtitle="[2018.09 - 2021.06], [Guangdong, China]"
-      desc="Excellent student of Huizhou"
-    /> -->
-    <TimeLineElement
-      title="Shenzhen University"
-      subtitle="[2021.09 - 2025.06], [Guangdong, China]"
-      desc="B.Eng. Computer Science and Technology <br>\
-      GPA: 4.17/4.5, <span class='text-red-500'><b>Rank: 1/147</b></span> (Top 0.68%, 3-year continuous)"
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title="Yude Zou · 邹誉德 | Human Motion &amp; Robot Learning"
+      description="Yude Zou is a PhD student at Shanghai Jiao Tong University and Shanghai AI Laboratory. Research, papers, and projects in human motion and robot learning."
+      viewport="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <TimeLineElement
-      title="Shanghai Jiao Tong University"
-      subtitle="[Ph.D. Candidate from 2025'Fall], [Shanghai, China]"
-      desc=""
-    />
-  </div>
+    <link rel="canonical" href={Astro.site} />
+    <meta name="theme-color" content="#123f91" />
+    <link rel="preload" href={assets.lilita} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={assets.nunito} as="font" type="font/woff2" crossorigin="anonymous" />
+    <script is:inline>
+      // Beijing civil time (UTC+08). Run before styles so the first paint has the correct theme.
+      window.beijingClock=(()=>{
+       const HOUR=3600000, key='yude.theme.untilNextChange';
+       function period(now){
+        const bj=now+8*HOUR;
+        const midnight=Math.floor(bj/(24*HOUR))*24*HOUR;
+        const hour=(bj-midnight)/HOUR;
+        const night=hour<7||hour>=19;
+        return {night,until:midnight+((hour<7?7:hour<19?19:31)-8)*HOUR};
+       }
+       let override=null,timeout;
+       try{override=JSON.parse(sessionStorage.getItem(key))}catch{}
+       function refresh(){
+        const now=Date.now(),current=period(now);
+        if(override&&(override.until!==current.until||typeof override.night!=='boolean')){
+         override=null;
+         try{sessionStorage.removeItem(key)}catch{}
+        }
+        const dark=override?.night??current.night;
+        const root=document.documentElement;
+        root.classList.toggle('dark',dark);
+        root.dataset.themeSource=override?'manual':'beijing';
+        document.querySelector('meta[name="theme-color"]').content=dark?'#162e53':'#c2e3ff';
+        window.dispatchEvent(new CustomEvent('royal-theme',{detail:{dark}}));
+        clearTimeout(timeout);
+        timeout=setTimeout(refresh,Math.max(1,current.until-now));
+       }
+       function toggle(){
+        const current=period(Date.now());
+        const dark=!document.documentElement.classList.contains('dark');
+        override=dark===current.night?null:{night:dark,until:current.until};
+        try{
+         if(override)sessionStorage.setItem(key,JSON.stringify(override));
+         else sessionStorage.removeItem(key);
+        }catch{}
+        refresh()
+       }
+       refresh();
+       window.addEventListener('pageshow',refresh);
+       document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+       return {toggle}
+      })();
+    </script>
+    <Analytics />
+    <script src="../scripts/royale/index.js"></script>
+  </head>
+<body id="about">
+<svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="sym-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="sym-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="sym-email" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6.5q1 .7 2 0L21 6"/></symbol>
+ <symbol id="sym-cap" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M0 9 12 3 24 9 12 15zM5 13l7 3.9 7-3.9v4.8q-7 5.1-14 0Z"/><path d="M22 10v7" stroke-width="1.8"/></symbol>
+ <symbol id="sym-stack" viewBox="0 0 24 24"><path d="M2 9 12 3l10 6-10 5.7Z" fill="currentColor" stroke-width="1.4"/><path d="m2 13 10 5.7L22 13m-20 4 10 5.5L22 17" stroke-width="2.1"/></symbol>
+ <symbol id="sym-lang" viewBox="0 0 24 24"><path d="m13 21 4.5-12 4.5 12m-7.5-4h6M2 6h12M8 3v3m3.5 0c-.7 5.4-4.7 9.3-9 11M5 9c.8 2.4 3 5.5 6 6.5"/></symbol>
+ <symbol id="sym-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="sym-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+ <symbol id="sym-left" viewBox="0 0 24 24"><path stroke-width="4" d="m15.5 4-8 8 8 8"/></symbol>
+ <symbol id="sym-right" viewBox="0 0 24 24"><path stroke-width="4" d="m8.5 4 8 8-8 8"/></symbol>
+ <symbol id="sym-moon" viewBox="0 0 24 24"><path d="M20.9 14a9.1 9.1 0 0 1-11-11A9.1 9.1 0 1 0 21 14Z"/><path d="M17 3v5m-2.5-2.5h5"/></symbol>
+ <symbol id="sym-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m7 1-1.4 1.4M20 12h2m-3 7-1.4-1.4M12 20v2M5 19l1.4-1.4M4 12H2m3-7 1.4 1.4"/></symbol>
+ <symbol id="sym-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+ <symbol id="sym-hide" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4"/></symbol>
+ <symbol id="sym-repeat" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 3v8h8"/></symbol>
+ <symbol id="sym-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V5q0-2 2-2h10v1"/></symbol>
+ <symbol id="sym-spark" viewBox="0 0 50 60"><path fill="currentColor" stroke="none" d="M25 0C21 21 18 25 0 30c18 4 21 8 25 30 4-22 7-26 25-30C32 25 29 21 25 0Z"/></symbol>
+</svg>
+<div id="site">
+<div class="night"></div><div class="faint"></div>
+<header>
+  <div class="top inner">
+    <div class="brand"><i class="buddy" aria-hidden="true">
+ <img class="seal" src={assets.raccoon} alt="" width="48" height="48" />
+ <svg viewBox="0 0 700 700" class="buddy-art" fill="none" stroke-linecap="round" stroke-linejoin="round">
 
-  <div id="honors">
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Honors 🏆</div>
+  <g class="cap" stroke="#23345f" stroke-width="13">
+   <path fill="#4763cd" d="M222 136Q257-1 379-51Q468-85 541-29Q601 13 607 115Q555 39 502 59Q486 108 491 146Z"/>
+   <path fill="#718df7" stroke="none" d="M241 108Q331-40 438-39L389 2Q337 55 340 126Z"/>
+   <path d="m392 1 10 21 24 3-17 16 6 23-23-10-21 11 4-24-17-14 24-4Z" fill="#ffdf76" stroke="none"/>
+   <path d="M293 72v26m-13-13h26m165-94v21M460 1h22m27 25h12" stroke="#fff3cc" stroke-width="12"/>
+   <path d="M209 112Q337 50 493 113Q522 134 500 180Q492 192 467 186Q328 141 234 183Q192 195 186 158Q182 130 209 112Z" fill="#fff5d8"/>
+   <path d="M208 155Q318 95 492 153" stroke="#fff" stroke-width="25"/>
+   <circle cx="601" cy="124" r="48" fill="#fff9df"/>
+  </g>
+  <g class="paw" fill="#ffe2b6" stroke="#765550" stroke-width="13">
+    <path d="M431 433Q428 337 485 321Q563 312 555 411Q551 464 513 477"/>
+    <path stroke="#a57761" d="M478 330l7 31m36-25-3 24"/>
+    <ellipse cx="491" cy="404" rx="28" ry="23" fill="#f5a386" stroke="none"/>
+  </g>
+  <g class="hello" stroke="#fcad15" stroke-width="18"><path d="M575 206l55-60m-29 104 82-27m-125-65 17-61"/></g>
+ </svg>
+</i><span>Yude Zou</span></div>
+    <nav id="nav" aria-label="Main">
+      <a class="about" data-i="about" href="#about">About</a>
+      <button id="toNews" data-i="news">News</button>
+    <button data-open="papers" data-i="research">Research</button>
+      <button id="toProjects" data-i="projects">Projects</button>
+      <button id="toEducation" data-i="education">Education</button>
+      <button id="toHonors" data-i="honors">Honors</button>
+      <button id="toMisc" data-i="misc">Misc.</button>
+      <a class="topScholar" href="https://scholar.google.com/citations?user=9x4sJm8AAAAJ" target="_blank" rel="noopener">Scholar <i data-icon="out"></i></a>
+    </nav>
+    <div class="tools">
+      <button class="skyBtn" aria-label="Night mode" aria-pressed="false"><i data-icon="moon"></i></button>
+      <button id="lang" aria-label="Switch between English and Chinese"><i data-icon="lang"></i><span data-i="lang">中文</span></button>
+      <button class="talk" data-open="email"><i data-icon="email"></i><span data-i="say">Say hi</span></button>
+      <button id="menuBtn" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button>
+    </div>
   </div>
-  <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li>
-      <a target="_blank">2024, <b>Peng Cheng Scholarship</b></a>
-    </li>
-    <li>
-      <a target="_blank">2023, <b>Chinese National Scholarship</b></a>
-    </li>
-    <li>
-      <a target="_blank">2023, <b>SZU Litchi Park Star Scholarship</b></a>
-    </li>
-  </ul>
+</header>
+<main id="profile">
+<section class="variant A" aria-labelledby="aName">
 
-  <div id="misc">
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Misc. 🎉</div>
+ <div class="inner split">
+  <div class="a-copy">
+   <div class="a-lockup">
+    <h1 id="aName" aria-label="Yude Zou"><span data-word="YUDE">YUDE</span><span data-word="ZOU">ZOU</span></h1>
+    <div class="cameo">
+      <span><img src={assets.photo} alt="Yude Zou" /></span><b lang="zh-Hans">邹誉德</b>
+    </div>
+   </div>
+   <div class="a-text">
+    <p data-i="affil">I’m a PhD student at <a class="inline" href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a> and <a class="inline" href="https://www.shlab.org.cn/">Shanghai AI Laboratory</a>.</p>
+    <p data-i="bio">I’m advised by <a class="inline" href="https://jhc.sjtu.edu.cn/~gjzheng/index.html">Guanjie Zheng</a> and work with the <a class="inline" href="https://internrobotics.shlab.org.cn/">Intern Robotics</a> team. I received my bachelor’s degree from Shenzhen University.</p>
+   </div>
+   <div class="actions">
+    <button class="primary" data-open="papers"><span data-i="papers">My research</span><i data-icon="arrow"></i></button>
+    <a class="secondary" href="https://scholar.google.com/citations?user=9x4sJm8AAAAJ" rel="noopener" target="_blank">Google Scholar<i data-icon="out"></i></a>
+    <a class="github" aria-label="GitHub" href="https://github.com/YudeZou" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.42-1.305.762-1.605-2.665-.3-5.467-1.332-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.123-.303-.535-1.524.117-3.176 0 0 1.01-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.29-1.23 3.29-1.23.657 1.653.243 2.874.12 3.176.77.84 1.234 1.91 1.234 3.22 0 4.61-2.807 5.625-5.48 5.92.42.36.81 1.104.81 2.22 0 1.605-.015 2.895-.015 3.285 0 .315.21.69.825.57C20.565 22.092 24 17.596 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+   </div>
   </div>
-  <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li>
-      <a target="_blank"><b>Music 🎧 :</b> 
-      <a href="https://music.apple.com/cn/artist/%E8%AE%B8%E5%B5%A9/601736777" target="_blank"
-      class="text-blue-500 hover:underline">XU Song</a> 🌹, 
-      <a href="https://music.apple.com/cn/artist/%E9%99%B6%E5%96%86/16789930" target="_blank"
-      class="text-blue-500 hover:underline">David Tao</a> 🦋
-      </a>
-    </li>
-    <li>
-      <a target="_blank"><b>Stand-Up Comedy 🎤 :</b>  
-      <a href="https://www.bilibili.com/video/BV1DN411j7xo" target="_blank"
-      class="text-blue-500 hover:underline">LIU Yang, <em>Icarus</em></a> 🧚🏻‍♂,
-      <a href="https://www.youtube.com/watch?v=6SsbS3gOSwA" target="_blank"
-      class="text-blue-500 hover:underline">FU Hang</a> 🐵, 
-      </a>
-      <a href="https://www.youtube.com/watch?v=0QZ26VTCkJo" target="_blank"
-      class="text-blue-500 hover:underline">WANG Mian</a> 🎸
-      </a>
-    </li>
-    <li>
-      <a target="_blank"><b>Electronic Games 🎮 :</b> Minecraft 💎⛏️, Kirby ✨, Zelda 🗡️</a>
-    </li>
-    <li>
-      <a target="_blank"><b>Sports 🏃‍♂️ : </b>Basketball 🏀, Swimming 🏊‍♂️, Curling 🥌</a>
-    </li>
-  </ul>
-
-</BaseLayout>
+  <div class="stage" role="group" aria-label="Illustrations">
+   <div class="aura"></div><div class="glints"></div>
+   <button id="figure" aria-label="Illustration"><img src={assets.pekka} alt="P.E.K.K.A" fetchpriority="high" /><span id="speech" role="status" hidden></span></button>
+   <div class="floor"></div>
+   <div class="picker">
+    <button id="prev" aria-label="Previous illustration"><i data-icon="left"></i></button>
+    <div class="current"><strong aria-live="polite"></strong><div class="dots" aria-hidden="true"></div></div>
+    <button id="next" aria-label="Next illustration"><i data-icon="right"></i></button>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+</div>
+<div id="readingLine" aria-hidden="true"><div></div></div>
+<section id="news" class="rn" tabindex="-1" data-news="B"></section>
+<section id="research" data-design="D" tabindex="-1" aria-labelledby="topTitle">
+    <div class="pubwrap">
+      <h2 id="topTitle">Research</h2>
+      <ol>
+        {publications.map(p => (
+          <li><a href={p.href}>{p.title}</a> — {p.badges.join(", ")} · <a href={p.pdf}>PDF</a></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+<section class="rp" id="projects" data-mode="F" tabindex="-1" aria-labelledby="projects-heading"></section>
+<div id="eduEnd">
+<section class="edu" id="education" data-mode="A" tabindex="-1" aria-labelledby="education-heading"></section></div>
+<div id="honorsEnd">
+<section class="hon" id="honors" data-mode="C" tabindex="-1" aria-labelledby="honors-title"></section></div>
+<div id="miscEnd">
+<section class="misc" id="misc" data-mode="C" tabindex="-1" aria-labelledby="misc-title"></section>
+<div id="after" data-key="B"></div></div>
+<dialog id="viewer" aria-label="Research media"></dialog>
+<div id="citationStatus" role="status" aria-live="polite"></div>
+<div id="success" role="status"></div>
+<dialog id="modal" aria-labelledby="title"><div class="modal-inner">
+ <button class="close" aria-label="Close"><i data-icon="close"></i></button>
+ <h2 id="title"></h2>
+<div id="modalbody"></div>
+</div></dialog>
+</body>
+</html>

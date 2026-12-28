@@ -1,0 +1,79 @@
+[
+  {
+    "title": "Music",
+    "short": "Music",
+    "zh": "音乐",
+    "items": [
+      {
+        "url": "https://music.apple.com/cn/artist/%E8%AE%B8%E5%B5%A9/601736777",
+        "en": "XU Song",
+        "zh": "许嵩"
+      },
+      {
+        "url": "https://music.apple.com/cn/artist/%E9%99%B6%E5%96%86/16789930",
+        "en": "David Tao",
+        "zh": "陶喆"
+      }
+    ]
+  },
+  {
+    "title": "Stand-Up Comedy",
+    "short": "Stand-Up",
+    "zh": "脱口秀",
+    "items": [
+      {
+        "url": "https://www.bilibili.com/video/BV1DN411j7xo",
+        "en": "LIU Yang, Icarus",
+        "zh": "刘旸《伊卡洛斯》"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=6SsbS3gOSwA",
+        "en": "FU Hang",
+        "zh": "付航"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=0QZ26VTCkJo",
+        "en": "WANG Mian",
+        "zh": "王勉"
+      }
+    ]
+  },
+  {
+    "title": "Electronic Games",
+    "short": "Games",
+    "zh": "电子游戏",
+    "items": [
+      {
+        "en": "Minecraft",
+        "zh": "我的世界"
+      },
+      {
+        "en": "Kirby",
+        "zh": "星之卡比"
+      },
+      {
+        "en": "Clash Royale",
+        "zh": "皇室战争"
+      }
+    ]
+  },
+  {
+    "title": "Sports",
+    "short": "Sports",
+    "zh": "运动",
+    "items": [
+      {
+        "en": "Basketball",
+        "zh": "篮球"
+      },
+      {
+        "en": "Swimming",
+        "zh": "游泳"
+      },
+      {
+        "en": "Curling",
+        "zh": "冰壶"
+      }
+    ]
+  }
+]

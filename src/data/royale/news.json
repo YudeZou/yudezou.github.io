@@ -1,0 +1,55 @@
+[
+  {
+    "date": "2026.12",
+    "name": "PICA-WAM",
+    "mark": "book",
+    "en": "{paper} has been accepted to <b class=\"rn-venue\">ICLR 2027</b>!",
+    "zh": "{paper} 已被 <b class=\"rn-venue\">ICLR 2027</b> 接收！",
+    "paper": 2
+  },
+  {
+    "date": "2026.09",
+    "en": "{paper}, the second work in our <b>Inf series</b>, has been accepted to <b>NeurIPS 2026</b>!",
+    "name": "InfCoiL",
+    "mark": "book",
+    "zh": "Inf 系列的第二项工作 {paper} 被 <b>NeurIPS 2026</b> 接收！",
+    "paper": 3
+  },
+  {
+    "date": "2026.01",
+    "en": "{paper} is accepted to <b>ICLR 2026</b>, this is my first paper as the sole first author. Thanks to co-authors and mentors!",
+    "name": "InfBaGel",
+    "mark": "book",
+    "zh": "{paper} 被 <b>ICLR 2026</b> 接收！这是我第一篇独立一作论文，感谢所有合作者和导师。",
+    "paper": 4
+  },
+  {
+    "date": "2024.09",
+    "en": "I was admitted to SJTU with the <b>Top 5/137</b> interview score in the same major, see you in Shanghai!",
+    "name": "",
+    "mark": "grad",
+    "zh": "以同专业面试成绩<b>前 5 名（共 137 人）</b>被上海交通大学录取。上海见！"
+  },
+  {
+    "date": "2024.09",
+    "en": "{paper} received the <b>Best Paper Award</b> at the ECCV Workshop!",
+    "name": "RoboTwin",
+    "mark": "cup",
+    "zh": "{paper} 获得 ECCV Workshop <b>最佳论文奖</b>！",
+    "paper": 7
+  },
+  {
+    "date": "2023.12",
+    "en": "I received <b>Chinese National Scholarship</b>! (Top 0.067% in SZU, the highest national honor for undergraduate students)",
+    "name": "",
+    "mark": "medal",
+    "zh": "获得<b>国家奖学金</b>，深圳大学获奖比例为 0.067%。"
+  },
+  {
+    "date": "2023.08",
+    "en": "Our game won the <b>National First Prize</b> and <b>Highlight Work</b> in Chinese Collegiate Computing Competition!",
+    "name": "",
+    "mark": "game",
+    "zh": "我们的游戏在中国大学生计算机设计大赛中荣获<b>全国一等奖</b>，并入选<b>优秀作品</b>！"
+  }
+]
