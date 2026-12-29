@@ -1,4 +1,5 @@
 import { $, files, zh } from "./home.js";
+import { enableEmotes } from "./emotes.js";
 import interests from "../../data/royale/interests.json";
 const stickerArt = [
   `<path d="M16 52V39a32 32 0 0 1 64 0v13H69V38a21 21 0 1 0-42 0v14z" fill="#ffc43a"/>
@@ -117,7 +118,11 @@ function mountMisc(host, key, { cn, files, state }) {
  </div>`;
   const card = (i) => `<article class="mi-card" data-theme="${i}">
   <div class="mi-cap-art">
-   ${pic("mood" + i, "mi-mood")}${stamp(i)}
+   <button class="mi-emote" type="button" data-emote="${i}" aria-label="${t("Play emote · ", "播放表情 · ") + name(i)}">
+    ${pic("mood" + i, "mi-mood")}
+    <span class="mi-mood mi-animation" aria-hidden="true"><span class="mi-bubble"></span></span>
+   </button>
+   ${stamp(i)}
   </div>
   <div class="mi-face"><h3>${name(i)}</h3>${listing(i)}</div>
  </article>`;
@@ -213,8 +218,11 @@ function mountMisc(host, key, { cn, files, state }) {
 (() => {
   const host = $("#misc"),
     models = {};
+  let clearEmotes;
   function show(key) {
+    clearEmotes?.();
     models[key] = mountMisc(host, key, { cn: zh, files, state: models[key] });
+    clearEmotes = key === "C" ? enableEmotes(host) : null;
     window.deck.refresh();
   }
   function jump(smooth = false) {

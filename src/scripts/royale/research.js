@@ -384,7 +384,7 @@ import projects from "../../data/royale/publications.json";
     )} · ${out(kit + "laugh", "King")} · ${out(kit + "pixel", "Pixel King")} · ${out(
       kit + "emote%20basketball",
       "Bowler"
-    )}</p><p>Supercell Fan Kit · ${out(kit + "scroll", "Task Scroll")} · ${out(
+    )} · ${out("https://deckai.app/wiki/emotes", tr("Emote animations · DeckAI", "表情动图 · DeckAI"))}</p><p>Supercell Fan Kit · ${out(kit + "scroll", "Task Scroll")} · ${out(
       kit + "balloon",
       "Balloon"
     )} · ${out(kit + "crown", "Blue Crown 1")} · ${out(

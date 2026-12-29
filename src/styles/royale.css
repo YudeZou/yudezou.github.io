@@ -6414,6 +6414,64 @@ dialog.e-modal::backdrop {
 .mi-card:nth-child(even) .mi-mood {
   transform: translateX(-50%) rotate(3deg);
 }
+.mi-emote {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  touch-action: manipulation;
+}
+.mi-emote:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.mi-emote .mi-mood {
+  pointer-events: none;
+}
+.mi-emote.playing > img,
+.mi-emote:not(.playing) .mi-animation {
+  opacity: 0;
+}
+.mi-animation {
+  container-type: size;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+}
+.mi-bubble {
+  position: relative;
+  width: min(96cqw, 111cqh);
+  aspect-ratio: 1.3;
+  border: 3.5cqh solid black;
+  border-radius: 23% / 29%;
+  margin-bottom: 5cqh;
+  background: white;
+  box-shadow: 0 5cqh #b3b2c4;
+}
+.mi-bubble img {
+  --crop: 16%;
+  position: absolute;
+  width: 129%;
+  max-width: none;
+  left: 50%;
+  bottom: -1px;
+  transform: translate(-50%, var(--crop));
+  clip-path: inset(0 0 var(--crop) 0);
+}
+.mi-emote[data-emote="0"] .mi-bubble img {
+  --crop: 54%;
+  width: 160%;
+  left: 44%;
+}
+.mi-emote[data-emote="2"] .mi-bubble img {
+  --crop: 24%;
+}
+.mi-emote[data-emote="3"] .mi-bubble {
+  box-shadow: -3cqh 1cqh 4cqh #00caff, 4cqh -1cqh 5cqh #fc00ff;
+}
+.mi-emote[data-emote="3"] .mi-bubble img {
+  --crop: 14%;
+  left: 45%;
+}
 .mi-card .mi-sticker {
   position: absolute;
   left: -1.03em;

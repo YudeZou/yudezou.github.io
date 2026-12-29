@@ -1,3 +1,4 @@
+import { createIllustrations } from "./illustrations.js";
 import files from "../../data/royale/assets.json";
 const $ = (q) => document.querySelector(q),
   $$ = (q) => [...document.querySelectorAll(q)],
@@ -142,14 +143,14 @@ function captionRole() {
   $("#figure").setAttribute("aria-label", name);
   $(".current strong").textContent = name;
 }
-function changeRole(dir) {
-  index = (index + dir + roles.length) % roles.length;
-  const { key } = roles[index],
-    figure = $("#figure"),
-    im = $("#figure img");
-  figure.dataset.key = key;
-  im.src = files[key];
+function showRole(next, image, dir) {
+  const figure = $("#figure");
+  const changed = figure.dataset.key !== roles[next].key;
+  index = next;
+  figure.dataset.key = roles[next].key;
+  $("#figure img").replaceWith(image);
   captionRole();
+  if (!changed) return;
   $$(".dots b").forEach((n, i) => n.classList.toggle("live", i === index));
   $("#speech").hidden = true;
   if (dir) {
@@ -320,12 +321,13 @@ window.addEventListener("keydown", (e) => {
     changeRole(e.key === "ArrowRight" ? 1 : -1);
   }
 });
+const stage = $(".stage");
 window.addEventListener(
   "pointermove",
   (e) => {
     if (e.pointerType !== "mouse" || reduced()) return;
-    root.style.setProperty("--vx", (e.clientX / innerWidth - 0.5) * 16 + "px");
-    root.style.setProperty("--vy", (e.clientY / innerHeight - 0.5) * 12 + "px");
+    stage.style.setProperty("--vx", (e.clientX / innerWidth - 0.5) * 16 + "px");
+    stage.style.setProperty("--vy", (e.clientY / innerHeight - 0.5) * 12 + "px");
   },
   { passive: true }
 );
@@ -334,6 +336,7 @@ index = Math.max(
   0,
   roles.findIndex((role) => role.key === location.hash.slice(1))
 );
+const changeRole = createIllustrations(roles, files, index, showRole);
 translate();
 changeRole(0);
 
