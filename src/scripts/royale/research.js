@@ -265,6 +265,11 @@ import projects from "../../data/royale/publications.json";
     crownWatch.observe(victory);
   }
   matchMedia("(prefers-reduced-motion:reduce)").addEventListener("change", watchCrowns);
+  // Replay the crowns when the collector reaches the footer, without scrolling away from Misc.
+  $("#misc").addEventListener("stamps-complete", () => {
+    crowned = false;
+    watchCrowns();
+  });
   function ftCheer(button) {
     const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
     const scene = button.closest(".ft-scene");
@@ -391,6 +396,13 @@ import projects from "../../data/royale/publications.json";
       kit + "league",
       "League 01–07 &amp; KingLeague 5"
     )} · ${out("https://store.supercell.com/clashroyale", "Supercell Store")}</p>
+ <p>Player Profile · ${out("https://scholar.google.com/citations?user=9x4sJm8AAAAJ", "Google Scholar")} · ${out(
+   "https://github.com/smlbiobot/cr-ui/blob/85854633524d82b0477b862793b05901f6edea9c/ui_out.trim/ui_sprite_0225.png",
+   "Elixir · smlbiobot/cr-ui"
+ )}</p>
+ <p>Supercell Fan Kit · ${out(kit + "badge", "Profile badges")} · ${out(kit + "badge_years_played", "Years Played")} · ${out(
+   kit + "battle%20banner", "Battle banners"
+ )}</p>
  <p>${tr("The scrolling progress line is drawn with CSS.", "滚动进度线使用 CSS 绘制。")}</p>
  </div>`;
   }
@@ -409,10 +421,14 @@ import projects from "../../data/royale/publications.json";
     scheduled = false;
     const inset = fixedHeight();
     markSection(inset);
-    const start = $("#news").offsetTop - inset;
-    const range = document.documentElement.scrollHeight - innerHeight - start;
-    const reading = fraction((scrollY - start) / Math.max(range, 1));
+    const range = root.scrollHeight - innerHeight;
+    const reading = range > 0 && scrollY >= range - 1 ? 1 : fraction(scrollY / Math.max(range, 1));
     divider.firstElementChild.style.transform = "scaleX(" + reading + ")";
+    const elixir = String(Math.floor(reading * 10));
+    if (divider.getAttribute("aria-valuenow") !== elixir) {
+      divider.setAttribute("aria-valuenow", elixir);
+      divider.querySelector("b").textContent = elixir;
+    }
     const nodes = $$(".node"),
       path = $(".path").getBoundingClientRect();
     const centres = nodes.map((b) => {
@@ -436,6 +452,7 @@ import projects from "../../data/royale/publications.json";
   }
   function render() {
     section.innerHTML = `<div class="pubwrap">${topLine()}${content()}</div>`;
+    divider.setAttribute("aria-label", tr("Reading progress", "阅读进度"));
     $("#after").innerHTML = bottom();
     updateMode();
     watchCrowns();

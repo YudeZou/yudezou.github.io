@@ -65,16 +65,17 @@ export function enableEmotes(host) {
     image.src = request.url;
   }
 
-  for (const button of host.querySelectorAll("[data-emote]")) {
-    button.onpointerenter = (e) => {
+  for (const card of host.querySelectorAll(".mi-card")) {
+    const button = card.querySelector("[data-emote]");
+    card.onpointerenter = (e) => {
       if (e.pointerType === "mouse" && !reduced.matches) play(button);
     };
-    button.onpointerleave = (e) => {
+    card.onpointerleave = (e) => {
       if (e.pointerType === "mouse" && active?.button === button) stop();
     };
     button.onclick = () => play(button);
     button.onblur = () => {
-      if (active?.button === button) stop();
+      if (active?.button === button && !card.matches(":hover")) stop();
     };
   }
 

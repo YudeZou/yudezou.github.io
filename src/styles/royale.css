@@ -281,7 +281,8 @@ nav button:hover,
   background: linear-gradient(135deg, #fffad1, #f8a31f 49%, #fff3a4 67%, #c3730c);
   padding: 0.044em;
   box-shadow: 0 0.04em 0 #251c2e, 0 0.073em #07183966;
-  transition: transform 0.22s;
+  display: block;
+  line-height: 0;
 }
 .cameo span {
   width: 100%;
@@ -1263,9 +1264,6 @@ html[lang="zh-CN"] #speech {
 }
 .a-text p[data-i="bio"] {
   font-weight: 680;
-}
-.cameo {
-  pointer-events: none;
 }
 @media (min-width: 761px) and (max-width: 1110px) {
   .actions > * {
@@ -6528,6 +6526,12 @@ dialog.e-modal::backdrop {
   transform: translateY(-0.4em);
   box-shadow: 0 0.29em #0f2656, 0 1em 1em var(--lift), inset 0 0.085em 0 #fff;
 }
+/* Keep the original bottom edge under the pointer as the card lifts. */
+.mi-card:hover::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 -0.57em;
+}
 .mi-card:is(:hover, :focus-within):not(:has(.mi-sticker:is(:hover, :focus-visible))) .mi-mood {
   transform: translateX(-50%) translateY(-6%) rotate(5deg) scale(1.12);
 }
@@ -7820,7 +7824,7 @@ dialog.pr-viewer {
   }
 }
 @media (min-width: 861px) and (max-width: 915px) {
-  #site .brand span {
+  #site .brand-name {
     display: none;
   }
 }

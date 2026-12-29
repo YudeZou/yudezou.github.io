@@ -105,7 +105,9 @@ function mountEducation(host, key, { cn, files, state }) {
   const text = (p) => `<div class="e-lead">${when(p)}${place(p)}</div>${school(p)}${degree(p)}${summary(p)}`;
   const sky = () => {
     const replay = t("Replay the flight from Shenzhen to Shanghai", "重播深圳至上海的航线");
-    return `<div class="e-sky"><button class="e-theme" type="button" role="switch" aria-checked="false" aria-label="Night mode">
+    return `<div class="e-sky">
+    <div class="e-meteors" aria-hidden="true"><i></i><i></i></div>
+    <button class="e-theme" type="button" role="switch" aria-checked="false" aria-label="Night mode">
  <svg viewBox="0 0 76 38" fill="none" aria-hidden="true" focusable="false">
   <rect class="sky-shell" x="1" y="1" width="74" height="36" rx="18" />
   <path d="M6 15Q9 5 20 5H56Q67 5 70 15" stroke="white" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
@@ -156,13 +158,27 @@ function mountEducation(host, key, { cn, files, state }) {
  <g stroke="var(--stripe)" stroke-width="4" fill="none"><path d="M1031 39Q1034 85 1045 104T1058 210M992 79V207M1003 96L1006 203"/></g>
  <path d="M1025 33L1065 13L1063 29L1026 44Z" fill="#e4fbff" opacity=".8"/>
 <g class="night-lights" aria-hidden="true">
- <path fill="#adcfff" opacity="0.65" d="M4 125h3.8v4h-3.8zM18 133h3.8v4h-3.8zM18 141h3.8v4h-3.8zM18 149h3.8v4h-3.8zM64 101h3.8v4h-3.8zM64 109h3.8v4h-3.8zM71 117h3.8v4h-3.8zM51 149h3.8v4h-3.8zM58 149h3.8v4h-3.8zM76 134h3.8v4h-3.8zM83 158h3.8v4h-3.8zM90 158h3.8v4h-3.8zM110 83h3.8v4h-3.8zM110 139h3.8v4h-3.8zM110 155h3.8v4h-3.8zM120 134h3.8v4h-3.8zM128 123h3.8v4h-3.8zM128 139h3.8v4h-3.8zM101 124h3.8v4h-3.8zM150 108h3.8v4h-3.8zM150 148h3.8v4h-3.8zM157 156h3.8v4h-3.8zM174 160h3.8v4h-3.8zM201 124h3.8v4h-3.8zM201 148h3.8v4h-3.8zM201 156h3.8v4h-3.8zM213 124h3.8v4h-3.8zM213 140h3.8v4h-3.8zM276 149h3.8v4h-3.8zM297 133h3.8v4h-3.8zM297 141h3.8v4h-3.8zM297 173h3.8v4h-3.8zM339 156h3.8v4h-3.8zM339 172h3.8v4h-3.8zM360 157h3.8v4h-3.8zM360 181h3.8v4h-3.8zM374 181h3.8v4h-3.8zM443 180h3.8v4h-3.8zM479 190h3.8v4h-3.8zM493 190h3.8v4h-3.8zM774 159h3.8v4h-3.8zM793 160h3.8v4h-3.8zM800 160h3.8v4h-3.8zM807 184h3.8v4h-3.8zM845 140h3.8v4h-3.8zM845 148h3.8v4h-3.8zM852 148h3.8v4h-3.8zM845 156h3.8v4h-3.8zM859 172h3.8v4h-3.8zM930 108h3.8v4h-3.8zM930 124h3.8v4h-3.8zM930 132h3.8v4h-3.8zM950 159h3.8v4h-3.8zM957 159h3.8v4h-3.8zM950 167h3.8v4h-3.8zM972 126h3.8v4h-3.8zM982 84h3.8v4h-3.8zM996 121h3.8v4h-3.8zM996 137h3.8v4h-3.8zM1045 52h3.8v4h-3.8zM1045 60h3.8v4h-3.8zM1052 68h3.8v4h-3.8zM1038 76h3.8v4h-3.8zM1038 84h3.8v4h-3.8zM1045 84h3.8v4h-3.8zM1045 92h3.8v4h-3.8zM1053 98h3.8v4h-3.8zM1060 98h3.8v4h-3.8zM1046 114h3.8v4h-3.8zM1057 126h3.8v4h-3.8zM1064 126h3.8v4h-3.8zM1057 142h3.8v4h-3.8zM1034 134h3.8v4h-3.8zM1034 150h3.8v4h-3.8zM1034 158h3.8v4h-3.8zM1088 126h3.8v4h-3.8zM1088 134h3.8v4h-3.8zM1088 150h3.8v4h-3.8zM1081 158h3.8v4h-3.8zM1102 77h3.8v4h-3.8zM1102 93h3.8v4h-3.8zM1109 149h3.8v4h-3.8zM1118 128h3.8v4h-3.8zM1118 152h3.8v4h-3.8zM1138 137h3.8v4h-3.8zM1145 137h3.8v4h-3.8zM1152 153h3.8v4h-3.8zM1166 122h3.8v4h-3.8zM1173 122h3.8v4h-3.8zM1159 130h3.8v4h-3.8zM1173 130h3.8v4h-3.8zM1159 138h3.8v4h-3.8zM1159 146h3.8v4h-3.8zM1173 154h3.8v4h-3.8zM1194 161h3.8v4h-3.8z"/><path fill="#ffda83" opacity="0.93" d="M4 117h3.8v4h-3.8zM11 125h3.8v4h-3.8zM18 125h3.8v4h-3.8zM71 109h3.8v4h-3.8zM64 117h3.8v4h-3.8zM64 133h3.8v4h-3.8zM51 133h3.8v4h-3.8zM58 133h3.8v4h-3.8zM44 149h3.8v4h-3.8zM51 157h3.8v4h-3.8zM83 134h3.8v4h-3.8zM90 142h3.8v4h-3.8zM110 123h3.8v4h-3.8zM110 131h3.8v4h-3.8zM120 94h3.8v4h-3.8zM120 110h3.8v4h-3.8zM128 147h3.8v4h-3.8zM128 155h3.8v4h-3.8zM101 148h3.8v4h-3.8zM157 92h3.8v4h-3.8zM150 100h3.8v4h-3.8zM150 124h3.8v4h-3.8zM150 156h3.8v4h-3.8zM194 124h3.8v4h-3.8zM213 116h3.8v4h-3.8zM224 94h3.8v4h-3.8zM224 110h3.8v4h-3.8zM224 118h3.8v4h-3.8zM224 142h3.8v4h-3.8zM233 115h3.8v4h-3.8zM297 117h3.8v4h-3.8zM297 149h3.8v4h-3.8zM297 157h3.8v4h-3.8zM304 157h3.8v4h-3.8zM374 157h3.8v4h-3.8zM374 165h3.8v4h-3.8zM374 173h3.8v4h-3.8zM367 181h3.8v4h-3.8zM375 164h3.8v4h-3.8zM404 167h3.8v4h-3.8zM404 183h3.8v4h-3.8zM443 188h3.8v4h-3.8zM767 167h3.8v4h-3.8zM767 183h3.8v4h-3.8zM774 183h3.8v4h-3.8zM767 191h3.8v4h-3.8zM786 160h3.8v4h-3.8zM807 160h3.8v4h-3.8zM859 140h3.8v4h-3.8zM859 148h3.8v4h-3.8zM937 124h3.8v4h-3.8zM957 175h3.8v4h-3.8zM986 110h3.8v4h-3.8zM979 118h3.8v4h-3.8zM979 142h3.8v4h-3.8zM979 158h3.8v4h-3.8zM972 166h3.8v4h-3.8zM996 89h3.8v4h-3.8zM996 97h3.8v4h-3.8zM996 113h3.8v4h-3.8zM996 145h3.8v4h-3.8zM1052 60h3.8v4h-3.8zM1046 106h3.8v4h-3.8zM1060 114h3.8v4h-3.8zM1041 134h3.8v4h-3.8zM1041 150h3.8v4h-3.8zM1081 118h3.8v4h-3.8zM1088 118h3.8v4h-3.8zM1081 126h3.8v4h-3.8zM1081 150h3.8v4h-3.8zM1088 158h3.8v4h-3.8zM1109 61h3.8v4h-3.8zM1102 69h3.8v4h-3.8zM1102 85h3.8v4h-3.8zM1109 93h3.8v4h-3.8zM1102 109h3.8v4h-3.8zM1109 117h3.8v4h-3.8zM1118 104h3.8v4h-3.8zM1118 112h3.8v4h-3.8zM1118 120h3.8v4h-3.8zM1118 144h3.8v4h-3.8zM1152 121h3.8v4h-3.8zM1152 145h3.8v4h-3.8zM1194 153h3.8v4h-3.8zM1180 169h3.8v4h-3.8z"/><path fill="#fff2c2" opacity="1" d="M4 141h3.8v4h-3.8zM11 149h3.8v4h-3.8zM71 101h3.8v4h-3.8zM71 133h3.8v4h-3.8zM44 133h3.8v4h-3.8zM58 141h3.8v4h-3.8zM83 150h3.8v4h-3.8zM120 86h3.8v4h-3.8zM128 131h3.8v4h-3.8zM157 116h3.8v4h-3.8zM150 140h3.8v4h-3.8zM157 140h3.8v4h-3.8zM150 164h3.8v4h-3.8zM194 116h3.8v4h-3.8zM194 132h3.8v4h-3.8zM283 133h3.8v4h-3.8zM283 149h3.8v4h-3.8zM339 148h3.8v4h-3.8zM346 172h3.8v4h-3.8zM367 157h3.8v4h-3.8zM360 173h3.8v4h-3.8zM375 156h3.8v4h-3.8zM767 175h3.8v4h-3.8zM800 152h3.8v4h-3.8zM807 152h3.8v4h-3.8zM786 184h3.8v4h-3.8zM937 108h3.8v4h-3.8zM979 126h3.8v4h-3.8zM979 150h3.8v4h-3.8zM986 150h3.8v4h-3.8zM979 166h3.8v4h-3.8zM996 81h3.8v4h-3.8zM996 105h3.8v4h-3.8zM1006 110h3.8v4h-3.8zM1006 134h3.8v4h-3.8zM1045 76h3.8v4h-3.8zM1053 114h3.8v4h-3.8zM1041 126h3.8v4h-3.8zM1109 101h3.8v4h-3.8zM1102 125h3.8v4h-3.8zM1109 125h3.8v4h-3.8zM1118 136h3.8v4h-3.8zM1138 97h3.8v4h-3.8zM1152 97h3.8v4h-3.8zM1145 145h3.8v4h-3.8zM1159 122h3.8v4h-3.8zM1173 146h3.8v4h-3.8z"/>
+ <path fill="#adcfff" opacity="0.65" d="M4 125h3.8v4h-3.8zM18 133h3.8v4h-3.8zM18 141h3.8v4h-3.8zM18 149h3.8v4h-3.8zM64 101h3.8v4h-3.8zM64 109h3.8v4h-3.8zM71 117h3.8v4h-3.8zM51 149h3.8v4h-3.8zM58 149h3.8v4h-3.8zM76 134h3.8v4h-3.8zM83 158h3.8v4h-3.8zM90 158h3.8v4h-3.8zM110 83h3.8v4h-3.8zM110 139h3.8v4h-3.8zM110 155h3.8v4h-3.8zM120 134h3.8v4h-3.8zM128 123h3.8v4h-3.8zM128 139h3.8v4h-3.8zM101 124h3.8v4h-3.8zM150 108h3.8v4h-3.8zM150 148h3.8v4h-3.8zM157 156h3.8v4h-3.8zM174 160h3.8v4h-3.8zM201 124h3.8v4h-3.8zM201 148h3.8v4h-3.8zM201 156h3.8v4h-3.8zM213 124h3.8v4h-3.8zM213 140h3.8v4h-3.8zM276 149h3.8v4h-3.8zM297 133h3.8v4h-3.8zM297 141h3.8v4h-3.8zM297 173h3.8v4h-3.8zM339 156h3.8v4h-3.8zM339 172h3.8v4h-3.8zM360 157h3.8v4h-3.8zM360 181h3.8v4h-3.8zM374 181h3.8v4h-3.8zM443 180h3.8v4h-3.8zM479 190h3.8v4h-3.8zM493 190h3.8v4h-3.8zM774 159h3.8v4h-3.8zM793 160h3.8v4h-3.8zM800 160h3.8v4h-3.8zM807 184h3.8v4h-3.8zM845 140h3.8v4h-3.8zM845 148h3.8v4h-3.8zM852 148h3.8v4h-3.8zM845 156h3.8v4h-3.8zM859 172h3.8v4h-3.8zM930 108h3.8v4h-3.8zM930 124h3.8v4h-3.8zM930 132h3.8v4h-3.8zM950 159h3.8v4h-3.8zM957 159h3.8v4h-3.8zM950 167h3.8v4h-3.8zM972 126h3.8v4h-3.8zM982 84h3.8v4h-3.8zM996 121h3.8v4h-3.8zM996 137h3.8v4h-3.8zM1045 52h3.8v4h-3.8zM1045 60h3.8v4h-3.8zM1052 68h3.8v4h-3.8zM1038 76h3.8v4h-3.8zM1038 84h3.8v4h-3.8zM1045 84h3.8v4h-3.8zM1045 92h3.8v4h-3.8zM1053 98h3.8v4h-3.8zM1060 98h3.8v4h-3.8zM1046 114h3.8v4h-3.8zM1057 126h3.8v4h-3.8zM1064 126h3.8v4h-3.8zM1057 142h3.8v4h-3.8zM1034 134h3.8v4h-3.8zM1034 150h3.8v4h-3.8zM1034 158h3.8v4h-3.8zM1088 126h3.8v4h-3.8zM1088 134h3.8v4h-3.8zM1088 150h3.8v4h-3.8zM1081 158h3.8v4h-3.8zM1102 77h3.8v4h-3.8zM1102 93h3.8v4h-3.8zM1109 149h3.8v4h-3.8zM1118 128h3.8v4h-3.8zM1118 152h3.8v4h-3.8zM1138 137h3.8v4h-3.8zM1145 137h3.8v4h-3.8zM1152 153h3.8v4h-3.8zM1166 122h3.8v4h-3.8zM1173 122h3.8v4h-3.8zM1159 130h3.8v4h-3.8zM1173 130h3.8v4h-3.8zM1159 138h3.8v4h-3.8zM1159 146h3.8v4h-3.8zM1173 154h3.8v4h-3.8zM1194 161h3.8v4h-3.8z"/><g fill="#ffda83" opacity=".93">
+  <path class="e-windows" d="M4 117h3.8v4h-3.8zM44 149h3.8v4h-3.8zM128 147h3.8v4h-3.8zM213 116h3.8v4h-3.8zM297 157h3.8v4h-3.8zM404 183h3.8v4h-3.8zM859 140h3.8v4h-3.8zM972 166h3.8v4h-3.8zM1041 134h3.8v4h-3.8zM1102 69h3.8v4h-3.8zM1118 144h3.8v4h-3.8z"/>
+  <path class="e-windows" d="M11 125h3.8v4h-3.8zM51 157h3.8v4h-3.8zM128 155h3.8v4h-3.8zM224 94h3.8v4h-3.8zM304 157h3.8v4h-3.8zM443 188h3.8v4h-3.8zM859 148h3.8v4h-3.8zM996 89h3.8v4h-3.8zM1041 150h3.8v4h-3.8zM1102 85h3.8v4h-3.8zM1152 121h3.8v4h-3.8z"/>
+  <path class="e-windows" d="M18 125h3.8v4h-3.8zM83 134h3.8v4h-3.8zM101 148h3.8v4h-3.8zM224 110h3.8v4h-3.8zM374 157h3.8v4h-3.8zM767 167h3.8v4h-3.8zM937 124h3.8v4h-3.8zM996 97h3.8v4h-3.8zM1081 118h3.8v4h-3.8zM1109 93h3.8v4h-3.8zM1152 145h3.8v4h-3.8z"/>
+  <path class="e-windows" d="M71 109h3.8v4h-3.8zM90 142h3.8v4h-3.8zM157 92h3.8v4h-3.8zM224 118h3.8v4h-3.8zM374 165h3.8v4h-3.8zM767 183h3.8v4h-3.8zM957 175h3.8v4h-3.8zM996 113h3.8v4h-3.8zM1088 118h3.8v4h-3.8zM1102 109h3.8v4h-3.8zM1194 153h3.8v4h-3.8z"/>
+  <path class="e-windows" d="M64 117h3.8v4h-3.8zM110 123h3.8v4h-3.8zM150 100h3.8v4h-3.8zM224 142h3.8v4h-3.8zM374 173h3.8v4h-3.8zM774 183h3.8v4h-3.8zM986 110h3.8v4h-3.8zM996 145h3.8v4h-3.8zM1081 126h3.8v4h-3.8zM1109 117h3.8v4h-3.8zM1180 169h3.8v4h-3.8z"/>
+  <path class="e-windows" d="M64 133h3.8v4h-3.8zM110 131h3.8v4h-3.8zM150 124h3.8v4h-3.8zM233 115h3.8v4h-3.8zM367 181h3.8v4h-3.8zM767 191h3.8v4h-3.8zM979 118h3.8v4h-3.8zM1052 60h3.8v4h-3.8zM1081 150h3.8v4h-3.8zM1118 104h3.8v4h-3.8z"/>
+  <path class="e-windows" d="M51 133h3.8v4h-3.8zM120 94h3.8v4h-3.8zM150 156h3.8v4h-3.8zM297 117h3.8v4h-3.8zM375 164h3.8v4h-3.8zM786 160h3.8v4h-3.8zM979 142h3.8v4h-3.8zM1046 106h3.8v4h-3.8zM1088 158h3.8v4h-3.8zM1118 112h3.8v4h-3.8z"/>
+  <path class="e-windows" d="M58 133h3.8v4h-3.8zM120 110h3.8v4h-3.8zM194 124h3.8v4h-3.8zM297 149h3.8v4h-3.8zM404 167h3.8v4h-3.8zM807 160h3.8v4h-3.8zM979 158h3.8v4h-3.8zM1060 114h3.8v4h-3.8zM1109 61h3.8v4h-3.8zM1118 120h3.8v4h-3.8z"/>
+ </g><path fill="#fff2c2" opacity="1" d="M4 141h3.8v4h-3.8zM11 149h3.8v4h-3.8zM71 101h3.8v4h-3.8zM71 133h3.8v4h-3.8zM44 133h3.8v4h-3.8zM58 141h3.8v4h-3.8zM83 150h3.8v4h-3.8zM120 86h3.8v4h-3.8zM128 131h3.8v4h-3.8zM157 116h3.8v4h-3.8zM150 140h3.8v4h-3.8zM157 140h3.8v4h-3.8zM150 164h3.8v4h-3.8zM194 116h3.8v4h-3.8zM194 132h3.8v4h-3.8zM283 133h3.8v4h-3.8zM283 149h3.8v4h-3.8zM339 148h3.8v4h-3.8zM346 172h3.8v4h-3.8zM367 157h3.8v4h-3.8zM360 173h3.8v4h-3.8zM375 156h3.8v4h-3.8zM767 175h3.8v4h-3.8zM800 152h3.8v4h-3.8zM807 152h3.8v4h-3.8zM786 184h3.8v4h-3.8zM937 108h3.8v4h-3.8zM979 126h3.8v4h-3.8zM979 150h3.8v4h-3.8zM986 150h3.8v4h-3.8zM979 166h3.8v4h-3.8zM996 81h3.8v4h-3.8zM996 105h3.8v4h-3.8zM1006 110h3.8v4h-3.8zM1006 134h3.8v4h-3.8zM1045 76h3.8v4h-3.8zM1053 114h3.8v4h-3.8zM1041 126h3.8v4h-3.8zM1109 101h3.8v4h-3.8zM1102 125h3.8v4h-3.8zM1109 125h3.8v4h-3.8zM1118 136h3.8v4h-3.8zM1138 97h3.8v4h-3.8zM1152 97h3.8v4h-3.8zM1145 145h3.8v4h-3.8zM1159 122h3.8v4h-3.8zM1173 146h3.8v4h-3.8z"/>
  <path d="M116 13L113 38 M1114 35L1095 62 M1027 37L1062 20" stroke="#fff0ba" stroke-width="2"/>
 </g><g transform="translate(-83 0)"> <g stroke="var(--needle)" fill="var(--rose)">
   <path d="M897 225L913 152L929 225M913 152V41M904 148L910 80M922 148L916 80" fill="none" stroke-width="6"/>
   <path d="M913 54V6" stroke-width="2.5"/>
   <circle cx="913" cy="145" r="22" stroke-width="4"/><circle cx="913" cy="75" r="14" stroke-width="3"/><circle cx="913" cy="40" r="5"/>
   <path d="M888 144H938M895 76H931" stroke-width="4"/>
+ </g>
+ <g class="pearl-signal" fill="#fffbc1" stroke="#ffca40">
+  <circle cx="913" cy="7" r="4"/><circle cx="913" cy="40" r="5"/>
+  <circle cx="913" cy="75" r="13"/><circle cx="913" cy="145" r="20"/>
+  <path fill="none" stroke="#fff" stroke-width="3" d="M896 76h34M889 145h48M913 26V0"/>
  </g>
  <g fill="#fff" opacity=".75"><circle cx="906" cy="136" r="5"/><circle cx="908" cy="70" r="3"/></g>
 </g><g class="night-lights" aria-hidden="true">
@@ -171,7 +187,7 @@ function mountEducation(host, key, { cn, files, state }) {
 </g>
  <path fill="var(--lagoon)" d="M0 201L126 210L370 200L406 210L647 207L781 211L987 201L1200 206V300H0Z"/>
  <path fill="url(#e-water)" d="M0 209H1200V300H0Z"/>
- <path stroke="var(--glint)" opacity=".78" stroke-width="4" stroke-linecap="round" d="M392 218H530M482 229H577M576 213H661M696 223H773M668 233H711M587 248H632M459 271H510M729 256H799M500 237H523M350 255H420M541 267H569M694 284H752"/>
+ <path class="e-ripples" stroke="var(--glint)" opacity=".78" stroke-width="4" stroke-linecap="round" d="M392 218H530M482 229H577M576 213H661M696 223H773M668 233H711M587 248H632M459 271H510M729 256H799M500 237H523M350 255H420M541 267H569M694 284H752"/>
  <g class="e-shore">
   <path fill="#348b90" d="M0 163L86 173L142 181L211 175L316 188L406 219H0ZM1200 170L1090 181L1030 176L979 185L915 182L784 219H1200Z"/>
   <path fill="#386b83" d="M0 205L376 215L470 238L394 251L369 275L217 284L115 300H0ZM1200 201L931 215L751 245L820 268L922 282L1200 300Z"/>
@@ -183,7 +199,7 @@ function mountEducation(host, key, { cn, files, state }) {
  </g>
 <g class="night-lights hall-lamps" fill="#ffde81"><path transform="translate(131 211) scale(0.97)" d="M-43-21h7v12h-7ZM-30-21h7v12h-7ZM12-21h7v12h-7ZM25-21h7v12h-7Z"/><path transform="translate(1062 216) scale(1.09)" d="M-43-21h7v12h-7ZM-30-21h7v12h-7ZM12-21h7v12h-7ZM25-21h7v12h-7Z"/></g>
 <g class="night-lights glimmer" fill="none" stroke-linecap="round" stroke-width="2.7" stroke="#ffe7a3"><path d="M424 218h18m7 0h12m-23 6h13m-1 6h20M767 216h19m-43 6h21m-28 9h16m-37 7h20M694 269h21M476 251h21"/></g>
- <g fill="#fffceb"><path d="M538 224L550 207V224Z M553 199L570 224H553Z"/><path fill="#ef835b" d="M535 226H572L566 232H541Z"/></g>
+ <g class="e-sail" fill="#fffceb"><path d="M538 224L550 207V224Z M553 199L570 224H553Z"/><path fill="#ef835b" d="M535 226H572L566 232H541Z"/></g>
 </svg>
 
     <div class="e-arc">
@@ -217,6 +233,15 @@ function mountEducation(host, key, { cn, files, state }) {
   const replayLabel = air.title;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   host._clearFlight?.();
+  const skyline = q(".e-sky");
+  const visibility = new IntersectionObserver(([entry]) => {
+    skyline.classList.toggle("in-view", entry.isIntersecting);
+  });
+  visibility.observe(skyline);
+  skyline.querySelectorAll(".e-windows").forEach((bank) => {
+    bank.style.setProperty("--cycle", (7 + Math.random() * 10).toFixed(1) + "s");
+    bank.style.setProperty("--offset", (-Math.random() * 12).toFixed(1) + "s");
+  });
   let frame = 0,
     watcher = null,
     startTimer = 0;
@@ -284,6 +309,7 @@ function mountEducation(host, key, { cn, files, state }) {
   }
   motion.addEventListener("change", onMotion);
   host._clearFlight = () => {
+    visibility.disconnect();
     cancel();
     motion.removeEventListener("change", onMotion);
   };

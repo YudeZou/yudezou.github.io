@@ -1,8 +1,24 @@
+## Player profile metrics
+
+The homepage displays the snapshot in `src/data/royale/metrics.json`. Automatic refresh is pending.
+The optional refresh script reads citations and h-index from [Google Scholar](https://scholar.google.com/citations?user=9x4sJm8AAAAJ&hl=en).
+
+Views count recorded GA4 page views on `yudezou.github.io/` since 2020-01-01, including repeat views.
+The Google tag collects events. To read reports, enable the [Analytics Data API](https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart-client-libraries)
+and give a dedicated service account Viewer access to this GA4 property. In GitHub Actions settings, set
+`GA4_PROPERTY_ID` as a repository variable (numeric property ID) and `GA4_SERVICE_ACCOUNT_JSON` as an
+encrypted repository secret (service account JSON). Keep credentials out of the repository and browser.
+
+Run `python3 scripts/update_metrics.py` to refresh the local snapshot.
+GA4 reporting also needs `google-auth[requests]` and the two environment variables above.
+Only aggregate counters and dates are published at `/royale/metrics.json`. Each counter keeps its last
+successful public value if a request fails. Missing views display as a dash.
+
 # Astrofy | Personal Portfolio Website Template
 
 ![Astrofy | Personal Porfolio Website Template](public/social_img.webp)
 
-Astrofy is a free and open-source template for your Personal Portfolio Website built with Astro and TailwindCSS. Create in minutes a website with a Blog, CV, Project Section, Store, and RSS Feed.
+Astrofy is a free and open-source template for your Personal Portfolio Website built with Astro and TailwindCSS. Create in minutes a website with a Blog, Project Section, Store, and RSS Feed.
 
 ## Demo
 
@@ -33,8 +49,6 @@ pnpm run dev
 ```php
 ├── src/
 │   ├── components/
-│   │   ├── cv/
-│   │   │   ├── TimeLine
 │   │   ├── BaseHead.astro
 │   │   ├── Card.astro
 │   │   ├── Footer.astro
@@ -58,7 +72,6 @@ pnpm run dev
 │   │   ├── blog/
 │   │   │   ├── [...page].astro
 │   │   │   ├── [slug].astro
-│   │   └── cv.astro
 │   │   └── index.astro
 │   │   └── projects.astro
 │   │   └── rss.xml.js
@@ -106,21 +119,6 @@ To add a new page in the sidebar go to the `SideBarMenu` component.
 ```
 
 **Note**: In order to change the sidebar menu's active item, you need to setup the prop `sideBarActiveItemID` in the `BaseLayout` component of your new page and add that id to the link in the `SideBarMenu`
-
-#### TimeLine
-
-The timeline components are used to confirm the CV.
-
-```html
-<div class="time-line-container">
-  <TimeLineElement title="Element Title" subtitle="Subtitle">
-    Content that can contain
-    <div>divs</div>
-    and <span>anything else you want</span>.
-  </TimeLineElement>
-  ...
-</div>
-```
 
 #### Card & HorizontalCard
 

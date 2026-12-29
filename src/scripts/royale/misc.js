@@ -1,4 +1,4 @@
-import { $, files, zh } from "./home.js";
+import { $, files, zh, burst } from "./home.js";
 import { enableEmotes } from "./emotes.js";
 import interests from "../../data/royale/interests.json";
 const stickerArt = [
@@ -30,6 +30,7 @@ function mountMisc(host, key, { cn, files, state }) {
   const t = (en, zh) => (cn ? zh : en);
   const m = {
     track: state?.track ?? 0,
+    celebrated: state?.celebrated ?? false,
     stars: [...(state?.stars ?? [])],
     order: [...(state?.order ?? [0, 1, 2, 3])],
   };
@@ -192,6 +193,29 @@ function mountMisc(host, key, { cn, files, state }) {
         );
       }
   };
+  function collect(btn, i) {
+    const cap = btn.closest(".mi-cap-art");
+    cap.querySelector(".stamp-reaction")?.remove();
+    if (!m.stars.includes(i)) return;
+    const bubble = document.createElement("span");
+    bubble.className = "stamp-reaction";
+    bubble.setAttribute("aria-hidden", "true");
+    bubble.innerHTML = pic("mood" + i, "stamp-face");
+    cap.append(bubble);
+    setTimeout(() => bubble.remove(), 1400);
+    if (m.celebrated || m.stars.length !== interests.length) return;
+    m.celebrated = true;
+    host.dispatchEvent(new Event("stamps-complete"));
+    const reward = document.createElement("div");
+    reward.className = "stamp-reward";
+    reward.setAttribute("role", "status");
+    reward.innerHTML = pic("blueCrown", "stamp-crown") + t("All four stamps!", "集齐四枚印章！") + star;
+    document.body.append(reward);
+    const rect = reward.getBoundingClientRect();
+    burst(rect.left, rect.bottom, 20);
+    burst(rect.right, rect.bottom, 20);
+    setTimeout(() => reward.remove(), 2900);
+  }
   host.onclick = (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
@@ -201,6 +225,7 @@ function mountMisc(host, key, { cn, files, state }) {
       const i = Number(btn.dataset.stamp);
       m.stars = m.stars.includes(i) ? m.stars.filter((n) => n !== i) : [...m.stars, i];
       btn.setAttribute("aria-pressed", m.stars.includes(i));
+      if (key === "C") collect(btn, i);
     }
     if (btn.matches(".mi-shuffle")) shuffle();
   };

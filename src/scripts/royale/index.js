@@ -6,6 +6,7 @@ import "./education.js";
 import "./honors.js";
 import "./misc.js";
 import "./projects.js";
+import "./visiting-card.js";
 
 window.addEventListener("hashchange", () => {
   if (location.hash === "#publications") window.deck.go("research");

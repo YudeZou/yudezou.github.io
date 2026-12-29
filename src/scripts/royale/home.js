@@ -61,7 +61,12 @@ brandEl.addEventListener("pointerleave", (e) => {
 });
 function mailWave() {
   const status = $("#copyStatus");
-  if (status) status.prepend(brandEl.querySelector(".buddy").cloneNode(true));
+  if (!status) return;
+  const wave = document.createElement("i");
+  wave.className = "buddy";
+  wave.setAttribute("aria-hidden", "true");
+  wave.innerHTML = brandEl.querySelector(".buddy").innerHTML;
+  status.prepend(wave);
 }
 function copyText() {
   const school = ext(sjtu, tr("Shanghai Jiao Tong University", "上海交通大学")),
@@ -340,4 +345,4 @@ const changeRole = createIllustrations(roles, files, index, showRole);
 translate();
 changeRole(0);
 
-export { $, $$, files, icon, tr, email, reduced, zh, root, fixedHeight, markSection, syncSky, menu };
+export { $, $$, files, icon, tr, sch, email, burst, reduced, zh, root, fixedHeight, markSection, syncSky, menu };

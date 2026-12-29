@@ -4,6 +4,7 @@ import Analytics from "../components/Analytics.astro";
 import assets from "../data/royale/assets.json";
 import publications from "../data/royale/publications.json";
 import "../styles/royale.css";
+import "../styles/royale-extras.css";
 ---
 <!doctype html>
 <html lang="en">
@@ -70,7 +71,6 @@ import "../styles/royale.css";
  <symbol id="sym-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
  <symbol id="sym-email" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6.5q1 .7 2 0L21 6"/></symbol>
  <symbol id="sym-cap" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M0 9 12 3 24 9 12 15zM5 13l7 3.9 7-3.9v4.8q-7 5.1-14 0Z"/><path d="M22 10v7" stroke-width="1.8"/></symbol>
- <symbol id="sym-stack" viewBox="0 0 24 24"><path d="M2 9 12 3l10 6-10 5.7Z" fill="currentColor" stroke-width="1.4"/><path d="m2 13 10 5.7L22 13m-20 4 10 5.5L22 17" stroke-width="2.1"/></symbol>
  <symbol id="sym-lang" viewBox="0 0 24 24"><path d="m13 21 4.5-12 4.5 12m-7.5-4h6M2 6h12M8 3v3m3.5 0c-.7 5.4-4.7 9.3-9 11M5 9c.8 2.4 3 5.5 6 6.5"/></symbol>
  <symbol id="sym-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
  <symbol id="sym-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
@@ -88,9 +88,9 @@ import "../styles/royale.css";
 <div class="night"></div><div class="faint"></div>
 <header>
   <div class="top inner">
-    <div class="brand"><i class="buddy" aria-hidden="true">
+    <button type="button" class="brand" data-profile aria-haspopup="dialog" aria-label="Yude Zou · Open player profile"><span class="buddy">
  <img class="seal" src={assets.raccoon} alt="" width="48" height="48" />
- <svg viewBox="0 0 700 700" class="buddy-art" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <svg viewBox="0 0 700 700" class="buddy-art" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
 
   <g class="cap" stroke="#23345f" stroke-width="13">
    <path fill="#4763cd" d="M222 136Q257-1 379-51Q468-85 541-29Q601 13 607 115Q555 39 502 59Q486 108 491 146Z"/>
@@ -108,7 +108,7 @@ import "../styles/royale.css";
   </g>
   <g class="hello" stroke="#fcad15" stroke-width="18"><path d="M575 206l55-60m-29 104 82-27m-125-65 17-61"/></g>
  </svg>
-</i><span>Yude Zou</span></div>
+</span><span class="brand-name">Yude Zou</span></button>
     <nav id="nav" aria-label="Main">
       <a class="about" data-i="about" href="#about">About</a>
       <button id="toNews" data-i="news">News</button>
@@ -126,6 +126,13 @@ import "../styles/royale.css";
       <button id="menuBtn" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button>
     </div>
   </div>
+  <div id="readingLine" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+    <div></div><span aria-hidden="true">
+      <img src={assets.elixir} alt="" width="16" height="19" />
+      <i class="elixir-splash"></i>
+      <b>0</b>/10
+    </span>
+  </div>
 </header>
 <main id="profile">
 <section class="variant A" aria-labelledby="aName">
@@ -133,10 +140,14 @@ import "../styles/royale.css";
  <div class="inner split">
   <div class="a-copy">
    <div class="a-lockup">
-    <h1 id="aName" aria-label="Yude Zou"><span data-word="YUDE">YUDE</span><span data-word="ZOU">ZOU</span></h1>
-    <div class="cameo">
+    <h1 id="aName" aria-label="Yude Zou">
+      <button type="button" class="profile-name" data-profile aria-haspopup="dialog" aria-label="Yude Zou · Open player profile">
+        <span data-word="YUDE">YUDE</span><span data-word="ZOU">ZOU</span>
+      </button>
+    </h1>
+    <button type="button" class="cameo" data-profile aria-haspopup="dialog" aria-label="邹誉德 · Open player profile">
       <span><img src={assets.photo} alt="Yude Zou" /></span><b lang="zh-Hans">邹誉德</b>
-    </div>
+    </button>
    </div>
    <div class="a-text">
     <p data-i="affil">I’m a PhD student at <a class="inline" href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a> and <a class="inline" href="https://www.shlab.org.cn/">Shanghai AI Laboratory</a>.</p>
@@ -162,7 +173,7 @@ import "../styles/royale.css";
 </section>
 </main>
 </div>
-<div id="readingLine" aria-hidden="true"><div></div></div>
+<div class="hero-divider" aria-hidden="true"></div>
 <section id="news" class="rn" tabindex="-1" data-news="B"></section>
 <section id="research" data-design="D" tabindex="-1" aria-labelledby="topTitle">
     <div class="pubwrap">
