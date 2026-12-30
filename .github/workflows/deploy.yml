@@ -7,6 +7,8 @@ on:
     branches: [ main ]
   # 允许你在 GitHub 上的 Actions 标签中手动触发此“工作流程”
   workflow_dispatch:
+  schedule:
+    - cron: '17 22 * * *'  # 06:17 Asia/Shanghai
 
 # 允许 job 克隆 repo 并创建一个 page deployment
 permissions:
@@ -20,6 +22,18 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install GA4 client dependencies
+        if: vars.GA4_PROPERTY_ID != ''
+        continue-on-error: true
+        run: python3 -m pip install 'google-auth[requests]>=2.30,<3'
+      - name: Refresh profile metrics
+        env:
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+        run: python3 scripts/update_metrics.py
       - name: Install, build, and upload your site
         uses: withastro/action@v3
         # with:
