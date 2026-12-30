@@ -169,14 +169,13 @@ function drawCard(canvas, [banner, seal, ...badges]) {
   box(48, 627, 704, 6, 3, "#071e46");
   box(48, 624, 704, 5, 3, "#80e3ff");
 
-  function stat(x, label, value, stamp) {
+  function stat(x, label, value) {
     box(x, 652, 347, 112, 16, "#031932b5", "#10294b", 3);
     box(x + 4, 656, 339, 42, 13, "#4b92c54a");
     text(label, x + 173, 687, 28, 295, { color: "#bbf1ff" });
-    text(value, x + 173, stamp ? 738 : 745, 42, 285);
-    if (stamp) text(stamp, x + 173, 758, 17, 285, { body: true, color: "#b6d5f7" });
+    text(value, x + 173, 745, 42, 285);
   }
-  stat(43, tr("Views", "访问量"), viewCount, views.date);
+  stat(43, tr("Views", "访问量"), viewCount);
   stat(410, tr("Citations", "总引用"), scholar.citations.toLocaleString("en-US"));
 }
 
