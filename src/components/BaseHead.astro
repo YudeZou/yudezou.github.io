@@ -1,4 +1,6 @@
 ---
+import cover from "../assets/yude-zou-cover.png";
+
 export interface Props {
 	title: string;
 	description: string;
@@ -8,7 +10,9 @@ export interface Props {
 	viewport?: string;
 }
 
-const { viewport = "width=device-width,initial-scale=1", title, description, image = '/social_img.webp', ogType = 'website' } = Astro.props;
+const { viewport = "width=device-width,initial-scale=1", title, description, image, ogType = 'website' } = Astro.props;
+const imageUrl = new URL(image ?? cover.src, Astro.url);
+const coverAlt = "Yude Zou (邹誉德) · Human Motion & Robot Learning, with a portrait and P.E.K.K.A.";
 ---
 
 <!-- Global Metadata -->
@@ -27,11 +31,20 @@ const { viewport = "width=device-width,initial-scale=1", title, description, ima
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={imageUrl} />
+{!image && (
+	<>
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content={String(cover.width)} />
+		<meta property="og:image:height" content={String(cover.height)} />
+		<meta property="og:image:alt" content={coverAlt} />
+	</>
+)}
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image" content={imageUrl} />
+{!image && <meta property="twitter:image:alt" content={coverAlt} />}
