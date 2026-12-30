@@ -169,7 +169,9 @@ function mountEducation(host, key, { cn, files, state }) {
   <path class="e-windows" d="M58 133h3.8v4h-3.8zM120 110h3.8v4h-3.8zM194 124h3.8v4h-3.8zM297 149h3.8v4h-3.8zM404 167h3.8v4h-3.8zM807 160h3.8v4h-3.8zM979 158h3.8v4h-3.8zM1060 114h3.8v4h-3.8zM1109 61h3.8v4h-3.8zM1118 120h3.8v4h-3.8z"/>
  </g><path fill="#fff2c2" opacity="1" d="M4 141h3.8v4h-3.8zM11 149h3.8v4h-3.8zM71 101h3.8v4h-3.8zM71 133h3.8v4h-3.8zM44 133h3.8v4h-3.8zM58 141h3.8v4h-3.8zM83 150h3.8v4h-3.8zM120 86h3.8v4h-3.8zM128 131h3.8v4h-3.8zM157 116h3.8v4h-3.8zM150 140h3.8v4h-3.8zM157 140h3.8v4h-3.8zM150 164h3.8v4h-3.8zM194 116h3.8v4h-3.8zM194 132h3.8v4h-3.8zM283 133h3.8v4h-3.8zM283 149h3.8v4h-3.8zM339 148h3.8v4h-3.8zM346 172h3.8v4h-3.8zM367 157h3.8v4h-3.8zM360 173h3.8v4h-3.8zM375 156h3.8v4h-3.8zM767 175h3.8v4h-3.8zM800 152h3.8v4h-3.8zM807 152h3.8v4h-3.8zM786 184h3.8v4h-3.8zM937 108h3.8v4h-3.8zM979 126h3.8v4h-3.8zM979 150h3.8v4h-3.8zM986 150h3.8v4h-3.8zM979 166h3.8v4h-3.8zM996 81h3.8v4h-3.8zM996 105h3.8v4h-3.8zM1006 110h3.8v4h-3.8zM1006 134h3.8v4h-3.8zM1045 76h3.8v4h-3.8zM1053 114h3.8v4h-3.8zM1041 126h3.8v4h-3.8zM1109 101h3.8v4h-3.8zM1102 125h3.8v4h-3.8zM1109 125h3.8v4h-3.8zM1118 136h3.8v4h-3.8zM1138 97h3.8v4h-3.8zM1152 97h3.8v4h-3.8zM1145 145h3.8v4h-3.8zM1159 122h3.8v4h-3.8zM1173 146h3.8v4h-3.8z"/>
  <path d="M116 13L113 38 M1114 35L1095 62 M1027 37L1062 20" stroke="#fff0ba" stroke-width="2"/>
-</g><g transform="translate(-83 0)"> <g stroke="var(--needle)" fill="var(--rose)">
+</g>
+<g class="e-pearl" transform="translate(-83 0)">
+ <g stroke="var(--needle)" fill="var(--rose)">
   <path d="M897 225L913 152L929 225M913 152V41M904 148L910 80M922 148L916 80" fill="none" stroke-width="6"/>
   <path d="M913 54V6" stroke-width="2.5"/>
   <circle cx="913" cy="145" r="22" stroke-width="4"/><circle cx="913" cy="75" r="14" stroke-width="3"/><circle cx="913" cy="40" r="5"/>
@@ -181,9 +183,13 @@ function mountEducation(host, key, { cn, files, state }) {
   <path fill="none" stroke="#fff" stroke-width="3" d="M896 76h34M889 145h48M913 26V0"/>
  </g>
  <g fill="#fff" opacity=".75"><circle cx="906" cy="136" r="5"/><circle cx="908" cy="70" r="3"/></g>
-</g><g class="night-lights" aria-hidden="true">
- <g class="beacons" fill="#ffda99"><circle cx="830" cy="7" r="3.1"/><circle cx="116" cy="14" r="2.5"/><circle cx="1115" cy="36" r="2.6"/></g>
- <path transform="translate(-83 0)" stroke="#ffde9c" stroke-width="3" d="M898 76h30 M891 145h44 M907 41h12"/>
+ <g class="night-lights">
+  <circle class="beacons" fill="#ffda99" cx="913" cy="7" r="3.1"/>
+  <path stroke="#ffde9c" stroke-width="3" d="M898 76h30 M891 145h44 M907 41h12"/>
+ </g>
+</g>
+<g class="night-lights" aria-hidden="true">
+ <g class="beacons" fill="#ffda99"><circle cx="116" cy="14" r="2.5"/><circle cx="1115" cy="36" r="2.6"/></g>
 </g>
  <path fill="var(--lagoon)" d="M0 201L126 210L370 200L406 210L647 207L781 211L987 201L1200 206V300H0Z"/>
  <path fill="url(#e-water)" d="M0 209H1200V300H0Z"/>

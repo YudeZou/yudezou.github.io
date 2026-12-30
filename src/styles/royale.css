@@ -3855,8 +3855,11 @@ html[lang="zh-CN"] .a-text p {
   stroke: none;
   fill: none;
 }
-.e-land {
+.edu .e-land {
   z-index: -1;
+  /* Anchor the 1200 × 300 skyline to the shore without stretching it up into the flight path. */
+  top: auto;
+  height: min(100%, 25cqw);
 }
 .e-arc {
   position: absolute;
@@ -3885,7 +3888,9 @@ html[lang="zh-CN"] .a-text p {
 .e-stop {
   position: absolute;
   top: 96%;
-  width: clamp(80px, 7.6cqw, 132px);
+  /* WebKit can add the padded emblem's insets to its aspect-ratio height. */
+  width: var(--seal-width);
+  height: var(--seal-width);
   transform: translate(-50%, -50%);
   text-align: center;
 }
@@ -3897,7 +3902,7 @@ html[lang="zh-CN"] .a-text p {
 }
 .e-stop .e-emblem {
   width: 100%;
-  aspect-ratio: 1;
+  height: 100%;
   border: 0.13em solid #173671;
   background: linear-gradient(#fff7bf, #ffb434);
   padding: 0.29em;
@@ -4535,6 +4540,10 @@ dialog.e-modal::backdrop {
   }
 }
 @container education (max-width:800px) {
+  .e-land .e-pearl {
+    /* Keep the tower and its lights clear of the Shanghai seal. */
+    transform: translateX(-149px);
+  }
   .e-surface {
     font-size: 15px;
   }
@@ -4610,7 +4619,6 @@ dialog.e-modal::backdrop {
     max-height: clamp(190px, 48cqw, 263px);
   }
   .e-stop {
-    width: clamp(59px, 13cqw, 80px);
     font-size: 0.78em;
   }
   .edu .e-air {
@@ -4790,9 +4798,6 @@ dialog.e-modal::backdrop {
 @container education (max-width:390px) {
   .e-surface {
     font-size: 14px;
-  }
-  .e-stop {
-    width: 54px;
   }
   .e-medallion {
     --rad: 4em;
@@ -9740,9 +9745,6 @@ html {
 #education .e-arc {
   top: 20%;
   bottom: 31%;
-}
-#education .e-stop {
-  width: var(--seal-width);
 }
 #education .e-air {
   z-index: 3;
