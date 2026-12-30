@@ -3,6 +3,7 @@ export interface Props {
 	title: string;
 	description: string;
 	image?: string;
+	favicon?: string;
 	ogType?: string;
 	viewport?: string;
 }
@@ -13,7 +14,7 @@ const { viewport = "width=device-width,initial-scale=1", title, description, ima
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content={viewport} />
-<link rel="icon" type="image/jpg" href="/favicon.jpg" />
+<link rel="icon" type="image/jpeg" href={Astro.props.favicon ?? "/favicon.jpg"} />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Primary Meta Tags -->

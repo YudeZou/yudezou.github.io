@@ -4,7 +4,7 @@ import awardRecords from "../../data/royale/honors.json";
 function mountTreasury(host, { cn, files, state }) {
   const t = (en, zh) => (cn ? zh : en);
   const m = { selected: state?.selected ?? 0 };
-  const art = (id, cls = "") => `<img class="h-art ${cls}" src="${files[id]}" alt="" draggable="false">`;
+  const art = (id, cls = "") => `<img class="h-art ${cls}" loading="lazy" fetchpriority="low" src="${files[id]}" alt="" draggable="false">`;
   const chest =
     () => `<span class="h-light-layer behind"><span class="h-beams"></span><span class="h-halo"></span></span>
   <span class="h-floating">${art(

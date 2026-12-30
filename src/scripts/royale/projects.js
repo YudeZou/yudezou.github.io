@@ -28,7 +28,7 @@ function mountProjects(host, key, { cn, files }) {
   };
   const ico = (k) =>
     `<svg class="pr-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${drawings[k]}"/></svg>`;
-  const art = (k, cls) => `<img src="${files[k]}" class="${cls}" alt="" draggable="false">`;
+  const art = (k, cls) => `<img loading="lazy" fetchpriority="low" src="${files[k]}" class="${cls}" alt="" draggable="false">`;
   const heading = `<header class="pr-header">${art(
     { D: "p_cards", E: "p_swords", F: "eduScroll" }[key],
     "pr-emblem"

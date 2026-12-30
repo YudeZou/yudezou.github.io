@@ -10,7 +10,7 @@ for (const [name, key, weight] of [
 ]) {
   const face = new FontFace(name, "url(" + files[key] + ")", { weight });
   document.fonts.add(face);
-  face.load();
+  face.load().catch(() => { /* Keep the system font when offline. */ });
 }
 const icon = (id) => '<svg class="ico" aria-hidden="true"><use href="#sym-' + id + '"/></svg>';
 $$("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon)));

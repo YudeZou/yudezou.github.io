@@ -1,6 +1,7 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import Analytics from "../components/Analytics.astro";
+import pekkaPreview from "../assets/role-previews/pekka.webp?url";
 import assets from "../data/royale/assets.json";
 import publications from "../data/royale/publications.json";
 import "../styles/royale.css";
@@ -10,12 +11,14 @@ import "../styles/royale-extras.css";
 <html lang="en">
   <head>
     <BaseHead
+      favicon={assets.raccoon}
       title="Yude Zou · 邹誉德 | Human Motion &amp; Robot Learning"
       description="Yude Zou is a PhD student at Shanghai Jiao Tong University and Shanghai AI Laboratory. Research, papers, and projects in human motion and robot learning."
       viewport="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <link rel="canonical" href={Astro.site} />
     <meta name="theme-color" content="#123f91" />
+    <link rel="preload" href={assets.teaser0} as="image" fetchpriority="high" />
     <link rel="preload" href={assets.lilita} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={assets.nunito} as="font" type="font/woff2" crossorigin="anonymous" />
     <script is:inline>
@@ -161,7 +164,7 @@ import "../styles/royale-extras.css";
   </div>
   <div class="stage" role="group" aria-label="Illustrations">
    <div class="aura"></div><div class="glints"></div>
-   <button id="figure" aria-label="Illustration"><img src={assets.pekka} alt="P.E.K.K.A" fetchpriority="high" /><span id="speech" role="status" hidden></span></button>
+   <button id="figure" aria-label="Illustration"><img src={pekkaPreview} alt="P.E.K.K.A" /><span id="speech" role="status" hidden></span></button>
    <div class="floor"></div>
    <div class="picker">
     <button id="prev" aria-label="Previous illustration"><i data-icon="left"></i></button>

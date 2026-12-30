@@ -15,7 +15,7 @@ const installNews = (host, variant, opts) => {
   const { cn, files, open } = opts;
   const tr = (en, zh) => (cn ? zh : en);
   const id = "rn-" + variant;
-  const art = (key) => `<img src="${files[key]}" draggable="false" alt="">`;
+  const art = (key) => `<img loading="lazy" fetchpriority="low" src="${files[key]}" draggable="false" alt="">`;
   const titles = {
     A: tr("Royal <em>News</em>", "皇家<em>公告栏</em>"),
     B: tr("News", "动态"),

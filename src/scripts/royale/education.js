@@ -1,4 +1,5 @@
 import { $, files, zh, syncSky } from "./home.js";
+import balloonPreview from "../../assets/role-previews/balloon.webp?url";
 const academicSource = [
   { title: "Shenzhen University", dates: "[2021.09 - 2025.06], [Guangdong, China]" },
   { title: "Shanghai Jiao Tong University", dates: "[Ph.D. Candidate from 2025'Fall], [Shanghai, China]" },
@@ -45,7 +46,7 @@ function mountEducation(host, key, { cn, files, state }) {
   };
   const icon = (id) =>
     `<svg class="e-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[id]}"/></svg>`;
-  const art = (id, c) => `<img class="${c}" draggable="false" alt="" src="${files[id]}">`;
+  const art = (id, c) => `<img class="${c}" draggable="false" alt="" loading="lazy" fetchpriority="low" src="${files[id]}">`;
   const a = (url, text, css = "") =>
     `<a class="${css}" href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   const when = (p) =>
@@ -216,10 +217,10 @@ function mountEducation(host, key, { cn, files, state }) {
       <g class="e-locator"><circle r="5.5"/></g>
      </svg>
      ${data.map((p) => `<div class="e-stop e-stop${p.id}">${emblem(p)}<span>${p.city}</span></div>`).join("")}
-     <button class="e-air" title="${replay}" aria-label="${replay}" data-replay>${art(
-      "balloon",
-      "e-balloon"
-    )}<span>${icon("play")}</span></button>
+     <button class="e-air" title="${replay}" aria-label="${replay}" data-replay>
+      <img class="e-balloon" draggable="false" alt="" src="${balloonPreview}">
+      <span>${icon("play")}</span>
+     </button>
     </div>
    </div>
   </div>

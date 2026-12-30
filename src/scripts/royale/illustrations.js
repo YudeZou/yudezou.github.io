@@ -1,10 +1,10 @@
-import pekka from "../../assets/role-previews/pekka.webp?url";
 import mega from "../../assets/role-previews/mega.webp?url";
 import balloon from "../../assets/role-previews/balloon.webp?url";
 import kings from "../../assets/role-previews/kings.webp?url";
 import mini from "../../assets/role-previews/mini.webp?url";
 
-// Keep the small local frames available even when the full-size images are slow or missing.
+// The first preview is already in the HTML, so it can paint before the script loads.
+const pekka = document.querySelector("#figure img").src;
 const previews = { pekka, mega, balloon, kings, mini };
 
 function load(src, priority) {
@@ -30,24 +30,24 @@ export function createIllustrations(roles, files, start, onShow) {
   let target = start;
   let version = 0;
 
-  function full(i, priority) {
+  function full(i) {
     if (!large.has(i)) {
-      const resource = load(files[roles[i].key], priority);
+      const resource = load(files[roles[i].key], i === start ? "high" : "auto");
       large.set(i, resource);
       resource.ready.then((image) => {
         if (!image && large.get(i) === resource) large.delete(i);
       });
     }
-    const resource = large.get(i);
-    if (priority === "high") resource.image.fetchPriority = priority;
-    return resource;
+    return large.get(i);
   }
 
   return async function changeRole(step) {
     const ticket = ++version;
     target = wrap(target + step);
     const next = target;
-    const original = full(next, "high");
+    // The bundled previews handle instant switching without prefetching large
+    // neighboring illustrations while the publications are loading.
+    const original = full(next);
     const neighbors = [wrap(next - 1), wrap(next + 1)];
     for (const i of large.keys()) {
       if (i !== next && !neighbors.includes(i)) large.delete(i);
@@ -65,8 +65,5 @@ export function createIllustrations(roles, files, start, onShow) {
     const image = await original.ready;
     if (ticket !== version) return;
     if (image) onShow(next, image, shown ? 0 : step);
-    if (!navigator.connection?.saveData && !document.hidden) {
-      for (const i of neighbors) full(i, "low");
-    }
   };
 }

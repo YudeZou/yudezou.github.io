@@ -36,7 +36,7 @@ import projects from "../../data/royale/publications.json";
   };
   const ico = (k) =>
     rawIcons[k] ? `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${rawIcons[k]}</svg>` : icon(k);
-  const art = (key, c = "") => `<img alt="" class="${c}" draggable="false" src="${files[key]}">`;
+  const art = (key, c = "") => `<img alt="" class="${c}" draggable="false" loading="lazy" fetchpriority="low" src="${files[key]}">`;
   const out = (url, name, cls = "") =>
     `<a href="${url}" target="_blank" rel="noopener" class="${cls}">${name}</a>`;
 
@@ -85,7 +85,7 @@ import projects from "../../data/royale/publications.json";
    <button class="zoombtn" data-action="photo" aria-label="${tr(
      "Enlarge",
      "放大"
-   )} ${label}" data-index="${i}"><img class="teaser" loading="lazy" alt="${label}" src="${
+   )} ${label}" data-index="${i}"><img class="teaser" loading="${i === 0 ? 'eager' : 'lazy'}" fetchpriority="high" alt="${label}" src="${
       files["teaser" + i]
     }" width="${p.width}" height="${p.height}" draggable="false"></button>
    <button class="scalePic" data-action="photo" data-index="${i}" aria-label="${tr("Full image", "原图")} · ${
@@ -157,7 +157,7 @@ import projects from "../../data/royale/publications.json";
       ico = ftIcon;
     const label = t("Back to top", "回到顶部"),
       year = new Date().getFullYear();
-    const img = (k, cls) => `<img alt="" draggable="false" class="${cls}" src="${images[k]}">`;
+    const img = (k, cls) => `<img alt="" draggable="false" class="${cls}" loading="lazy" fetchpriority="low" src="${images[k]}">`;
     const home = `<button class="ft-home" data-action="home" aria-label="${label}" title="${label}">${ico(
       "up"
     )}<span>${label}</span></button>`;
@@ -569,7 +569,7 @@ import projects from "../../data/royale/publications.json";
         : `<button class="fullfig" data-action="magnify" aria-label="${tr(
             "Toggle zoom",
             "切换放大"
-          )}"><img alt="${name}" src="${
+          )}"><img alt="${name}" fetchpriority="high" src="${
             files[tab === 0 ? "teaser" + i : tab === 1 ? "scheme" : "sim"]
           }"></button>`;
     opened = { kind, i, tab };

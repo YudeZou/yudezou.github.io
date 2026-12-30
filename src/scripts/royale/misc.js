@@ -63,7 +63,7 @@ function mountMisc(host, key, { cn, files, state }) {
         }</li>`;
       })
       .join("")}</ul>`;
-  const pic = (src, cls = "") => `<img src="${files[src]}" class="${cls}" draggable="false" alt="">`;
+  const pic = (src, cls = "") => `<img loading="lazy" fetchpriority="low" src="${files[src]}" class="${cls}" draggable="false" alt="">`;
   const track = (i) => `<article class="mi-track" data-theme="${i}">
    <h3><button class="mi-select" aria-pressed="${i === m.track}" data-track="${i}"><span class="mi-no">0${
     i + 1

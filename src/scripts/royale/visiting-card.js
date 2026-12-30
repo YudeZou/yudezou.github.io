@@ -2,6 +2,11 @@ import { $, $$, files, email, icon, menu, sch, tr } from "./home.js";
 import { scholar, views } from "../../data/royale/metrics.json";
 import { bannerNames, medalNames } from "../../data/royale/profile.json";
 import { openPanel } from "./panel.js";
+import banner4 from "../../assets/profile-previews/banner4.webp?url";
+import eduSJTU from "../../assets/profile-previews/eduSJTU.webp?url";
+import mastery1 from "../../assets/profile-previews/mastery1.webp?url";
+import league7 from "../../assets/profile-previews/league7.webp?url";
+import crl2026 from "../../assets/profile-previews/crl2026.webp?url";
 
 const triggers = $$("#site [data-profile]");
 function labelTriggers() {
@@ -19,6 +24,7 @@ for (const trigger of triggers) trigger.addEventListener("click", openProfile);
 const banners = Object.keys(bannerNames);
 const medals = Object.keys(medalNames);
 const defaults = ["banner4", "mastery1", "league7", "crl2026"];
+const previews = { banner4, eduSJTU, mastery1, league7, crl2026 };
 const storage = "royale.profile.v1";
 const domain = "yudezou.github.io";
 const viewCount = views.count == null ? "—" : Number(views.count).toLocaleString("en-US");
@@ -31,11 +37,24 @@ function savedStyle() {
   return [...defaults];
 }
 
-async function loadImage(key) {
+// Share in-flight and decoded images across outfit changes and dialog opens.
+// A failed request must be retryable on reconnect or the next open.
+const images = new Map();
+function loadImage(src) {
+  if (images.has(src)) return images.get(src);
   const image = new Image();
-  image.src = files[key];
-  await image.decode();
-  return image;
+  image.fetchPriority = "low";
+  image.src = src;
+  const item = { image: null, failed: false };
+  item.ready = image.decode().then(
+    () => { item.image = image; },
+    () => {
+      item.failed = true;
+      images.delete(src);
+    }
+  );
+  images.set(src, item);
+  return item;
 }
 
 // Artwork has uneven transparent margins. Measure each badge once to align
@@ -130,9 +149,12 @@ function drawCard(canvas, [banner, seal, ...badges]) {
   ctx.shadowColor = "#041e54ae";
   ctx.shadowBlur = 13;
   ctx.shadowOffsetY = 8;
-  const height = 795 * banner.height / banner.width;
-  ctx.drawImage(banner, 0, (308 - height) / 2, 795, height);
+  if (banner) {
+    const height = 795 * banner.height / banner.width;
+    ctx.drawImage(banner, 0, (308 - height) / 2, 795, height);
+  }
   badges.forEach((img, i) => {
+    if (!img) return;
     const bounds = boundsOf(img);
     const limit = i === 1 ? 116 : 99;
     const scale = Math.min(limit / bounds.width, (limit + 6) / bounds.height);
@@ -161,8 +183,10 @@ function drawCard(canvas, [banner, seal, ...badges]) {
 
   box(42, 490, 716, 111, 22, "#031834ad", "#70bbeb", 4);
   box(47, 494, 706, 51, 16, "#67b1ec36");
-  disc(103, 545, 43, "#fff", navy, 4);
-  ctx.drawImage(seal, 62, 504, 82, 82);
+  if (seal) {
+    disc(103, 545, 43, "#fff", navy, 4);
+    ctx.drawImage(seal, 62, 504, 82, 82);
+  }
   text(tr("Shanghai Jiao Tong University", "上海交通大学"), 171, 538, 35, 550, {left:true});
   text(tr("PhD Candidate", "博士候选人"), 171, 580, 29, 550,
     { left:true, color:"#c2eaff", body:true });
@@ -189,7 +213,7 @@ function setupEditor(panel, keys, redraw) {
   function mark() {
     slotButtons.forEach((button, i) => {
       button.setAttribute("aria-pressed", i === slot);
-      button.innerHTML = `<img src="${files[keys[i]]}" alt="">${slots[i]}`;
+      button.innerHTML = `<img src="${previews[keys[i]] || files[keys[i]]}" alt="">${slots[i]}`;
     });
     for (const button of grid.children) {
       const where = keys.indexOf(button.dataset.key);
@@ -203,7 +227,7 @@ function setupEditor(panel, keys, redraw) {
     if (!grid.children.length || (slot === 0) !== (i === 0)) {
       grid.classList.toggle("banners", i === 0);
       grid.innerHTML = (i === 0 ? banners : medals).map(key =>
-        `<button type="button" data-key="${key}"><img src="${files[key]}" alt=""></button>`
+        `<button type="button" data-key="${key}"><img loading="lazy" fetchpriority="low" src="${previews[key] || files[key]}" alt=""></button>`
       ).join("");
       grid.scrollTop = 0;
     }
@@ -290,14 +314,15 @@ function openProfile() {
   const canvas = panel.querySelector("canvas");
   const save = panel.querySelector(".save-card");
   const warning = panel.querySelector(".profile-error");
-  let revision = 0;
+  let layers, frame, saving = false, complete = false;
   // Encode only on request. Opening the profile or trying on badges needs just a redraw.
   save.onclick = () => {
-    const id = revision;
+    saving = true;
     save.disabled = true;
     warning.hidden = true;
     canvas.toBlob(blob => {
-      if (id === revision) save.disabled = false;
+      saving = false;
+      save.disabled = !complete;
       if (!blob) { warning.hidden = false; return; }
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
@@ -306,20 +331,39 @@ function openProfile() {
       setTimeout(() => URL.revokeObjectURL(link.href), 10000);
     });
   };
-  async function redraw() {
-    const id = ++revision;
+  // Paint only the current selection, even if an older request finishes later.
+  // A slow image or font never blocks the text or any of the other layers.
+  function schedulePaint() {
+    if (!panel.open || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      if (!panel.open) return;
+      const art = layers.map(({ full, preview }) => full.image || preview?.image);
+      drawCard(canvas, art);
+      complete = art.every(Boolean);
+      save.disabled = saving || !complete;
+      warning.hidden = !layers.some(({ full }, i) => full.failed && !art[i]);
+    });
+  }
+  function redraw() {
+    complete = false;
     save.disabled = true;
     warning.hidden = true;
-    try {
-      const art = await Promise.all([keys[0], "eduSJTU", ...keys.slice(1)].map(loadImage));
-      await document.fonts.ready;
-      if (!panel.open || revision !== id) return;
-      drawCard(canvas, art);
-      save.disabled = false;
-    } catch {
-      if (revision === id) warning.hidden = false;
-    }
+    layers = [keys[0], "eduSJTU", ...keys.slice(1)].map(key => {
+      const preview = previews[key] && loadImage(previews[key]);
+      const full = loadImage(files[key]);
+      if (preview && !preview.image) preview.ready.then(schedulePaint);
+      if (!full.image) full.ready.then(schedulePaint);
+      return { full, preview };
+    });
+    schedulePaint();
   }
+  document.fonts.ready.then(schedulePaint);
+  window.addEventListener("online", redraw);
+  panel.addEventListener("close", () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener("online", redraw);
+  });
   setupEditor(panel, keys, redraw);
   redraw();
 }
